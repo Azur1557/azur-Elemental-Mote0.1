@@ -70,7 +70,7 @@ footer{margin-top:34px;color:var(--sub);font-size:.82rem}
 
 <div class="chips" id="chips" role="group" aria-label="입자 선택"></div>
 <div class="bar">
-  <input type="search" id="q" placeholder="키보 이름 검색" aria-label="키보 이름 검색">
+  <input type="search" id="q" placeholder="이름(초성 가능)으로 검색" aria-label="이름(초성 가능)으로 검색">
   <button class="clear" id="clear" type="button">선택 해제</button>
   <div class="opts">
     <label class="sortlab">정렬 <select id="sort"><option value="cnt">서식지 많은 순</option><option value="no">도감 번호순</option></select></label>
@@ -324,6 +324,21 @@ const tier=k=>FB.has(k.n)?(CNT[k.n]?1:0):2;
 const vis=()=>{const l=D.filter(k=>k.sp===allBox.checked);return sortSel.value==='cnt'?l.sort((a,b)=>tier(a)-tier(b)||(CNT[b.n]||0)-(CNT[a.n]||0)):l;};
 const modeLabel=()=>allBox.checked?'스페셜 ':'';
 const norm=s=>s.replace(/\s+/g,'');
+// 초성 검색: 입력한 ㄱ~ㅎ 자음은 글자의 초성과, 완성형 글자는 그대로 비교한다 (섞어 써도 됨)
+const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+const choOf=ch=>{const c=ch.charCodeAt(0)-0xAC00;return c>=0&&c<11172?CHO[Math.floor(c/588)]:ch;};
+const DBL={ㄱ:'ㄲ',ㄷ:'ㄸ',ㅂ:'ㅃ',ㅅ:'ㅆ',ㅈ:'ㅉ'}; // ㅅ을 입력해도 ㅆ(예: 싹)이 검색되도록
+const isJamo=ch=>/[ㄱ-ㅎ]/.test(ch);
+function nameMatch(name,qq){
+  const n=norm(name),m=norm(qq);
+  if(!m)return true;
+  for(let i=0;i+m.length<=n.length;i++){
+    let ok=true;
+    for(let j=0;j<m.length;j++){const a=n[i+j],b=m[j];if(isJamo(b)?!(choOf(a)===b||DBL[b]===choOf(a)):a!==b){ok=false;break;}}
+    if(ok)return true;
+  }
+  return false;
+}
 document.getElementById('foot').textContent=`키보 ${D.length}종 수록: 일반 키보 ${D.filter(k=>!k.sp).length}종을 기본으로 표시하고, 서식지 정보가 없거나 희귀한 스페셜 키보 ${D.filter(k=>k.sp).length}종은 "스페셜 키보만 보기"를 켜면 볼 수 있습니다. 키보의 속성이 곧 획득할 수 있는 입자입니다. 정렬에 쓰는 서식지 곳 수는 다른 도감 사이트의 수치를 옮긴 것입니다. 도트 이미지의 권리는 각 권리자에게 있습니다.`;
 
 function mk(key,label,color){
@@ -385,8 +400,8 @@ function render(){
   const pool=vis(),f=norm(q.value.trim());
   const empty=m=>{out.innerHTML=`<div class="empty">${m}</div>`;};
   if(f){
-    const hit=pool.filter(k=>norm(k.name).includes(f));
-    const other=D.filter(k=>k.sp!==allBox.checked&&norm(k.name).includes(f)).length;
+    const hit=pool.filter(k=>nameMatch(k.name,f));
+    const other=D.filter(k=>k.sp!==allBox.checked&&nameMatch(k.name,f)).length;
     status.textContent=`"${q.value.trim()}" 검색 결과 · 키보 ${hit.length}종 (입자 선택과 관계없이 전체에서 찾습니다)`+(other?` · ${allBox.checked?'일반':'스페셜'} 키보 ${other}종이 더 있습니다. "스페셜 키보만 보기"를 ${allBox.checked?'끄면':'켜면'} 볼 수 있습니다.`:'');
     if(!hit.length)return empty('검색 결과가 없습니다.');
     return group('검색 결과',`${hit.length}종`,hit,false);
