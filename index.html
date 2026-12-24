@@ -661,7 +661,11 @@ q.oninput=render;
 viewSel.onchange=()=>{counts();render();};
 sortSel.onchange=render;
 
+// 획득처 표기 대상 키보: 서식지가 없고 별도 획득 경로가 있는 키보 (문자열 또는 알 이름 목록)
+const ACQ={"011A": "펭펭 (친밀도 6Lv 달성 시)", "049A": "미티 (친밀도 6Lv 달성 시)", "054A": "파란타 (친밀도 6Lv 달성 시)", "057A": "카타루 (친밀도 6Lv 달성 시)", "061A": "멧사 (친밀도 6Lv 달성 시)", "116A": "루비 (친밀도 6Lv 달성 시)", "122A": "난향자 (친밀도 6Lv 달성 시)", "127A": "애니스 (친밀도 6Lv 달성 시)", "145A": "노노 (친밀도 6Lv 달성 시)", "165A": "샬레 (친밀도 6Lv 달성 시)", "166A": "모르윈 (친밀도 6Lv 달성 시)", "184A": "릴리 (친밀도 6Lv 달성 시)", "200A": "메이플 (친밀도 6Lv 달성 시)", "176": ["영롱한 전기당 알", "매끄러운 번갯불 알", "번갯불 알", "서광의 알"], "178": ["영롱한 눈솜솜 알", "매끄러운 눈송이 알", "눈송이 알", "서광의 알"], "181": ["영롱한 이슬 여우 알", "매끄러운 화염꽃 알", "화염꽃 알", "서광의 알"], "184": ["영롱한 부리폰 알", "매끄러운 바람 날개 알", "바람 날개 알", "서광의 알"], "190": ["영롱한 엘뇽 알", "매끄러운 사파이어 알", "사파이어 알", "서광의 알"], "193": ["영롱한 치용이 알", "매끄러운 맹화염 알", "맹화염 알", "서광의 알"], "198": ["영롱한 얼음 비늘의 알", "매끄러운 얼음 비늘 알"], "157": ["평범한 키보 알·어둠(새싹 골짜기·플리스)", "평범한 키보 알·불(새싹 골짜기·플리스)", "희귀한·건강한·별빛 엔잔 키보 알", "희귀한·건강한·별빛 풍요 키보 알", "화염꽃 알", "맹화염 알", "매끄러운 화염꽃 알", "매끄러운 맹화염 알", "매끄러운 얼음 비늘 알"], "166": ["평범한 키보 알·번개(새싹 골짜기·플리스)", "희귀한·건강한·별빛 엔잔 키보 알", "희귀한·건강한·별빛 풍요 키보 알", "번갯불 알", "매끄러운 번갯불 알", "매끄러운 얼음 비늘 알"], "001": ["새싹 여우 알(촌장 스페셜 교환)", "평범한 키보 알·나무(새싹 골짜기)", "희귀한·건강한·별빛 엔잔 키보 알", "매끄러운 얼음 비늘 알"], "004": ["불꽃 음메 알(촌장 스페셜 교환)", "평범한 키보 알·불(새싹 골짜기)", "희귀한·건강한·별빛 엔잔 키보 알", "화염꽃 알", "맹화염 알", "매끄러운 화염꽃 알", "매끄러운 맹화염 알", "매끄러운 얼음 비늘 알"], "007": ["꼬마 비버 알(촌장 스페셜 교환)", "평범한 키보 알·물(새싹 골짜기)", "희귀한·건강한·별빛 엔잔 키보 알", "사파이어 알", "매끄러운 사파이어 알", "매끄러운 얼음 비늘 알"], "081": ["꼬마 아이스 울프 알(촌장 스페셜 교환)", "평범한 키보 알·얼음(새싹 골짜기)", "희귀한·건강한·별빛 엔잔 키보 알", "눈송이 알", "매끄러운 눈송이 알"], "094": "필드 리젠 보물상자", "012A": "메인스토리", "013A": "메인스토리", "177": "전기당 진화", "179": "눈솜솜 진화", "180": "소르베 진화", "182": "이슬 여우 진화", "183": "비단 여우 진화", "185": "부리폰 진화", "186": "라이폰 진화", "191": "엘뇽 진화", "192": "리뇽 진화", "194": "치용이 진화", "195": "이글용 진화", "158": "웃귀면 진화", "159": "성나탈 진화", "167": "썬더클로 진화", "002": "새싹 여우 진화", "003": "솜꼬리 여우 진화", "005": "불꽃 음메 진화", "006": "불꽃 우우 진화", "008": "꼬마 비버 진화", "009": "파도 비버 진화", "082": "꼬마 아이스 울프 진화", "083": "아이스 울프 진화", "159A": "치요 (친밀도 6Lv 달성 시)", "083A": "메인스토리", "083B": "메인스토리"};
+const acqShort=v=>{if(!Array.isArray(v))return v;const M=26;let o='';for(let i=0;i<v.length;i++){const c=o?o+', '+v[i]:v[i];if(c.length>M){return o?o+', ..':v[i].slice(0,M)+'..';}o=c;}return o;};
 function locText(k){
+  if(ACQ[k.n])return '획득처: '+acqShort(ACQ[k.n]);
   if(!k.loc.length)return '스페셜 키보';
   const g={};
   k.loc.forEach(c=>{const [r,s]=LOCN[c];(g[r]=g[r]||[]).push(s);});
@@ -748,6 +752,7 @@ function hideTip(){tip.style.display='none';tipFor=null;}
 const kdd=document.getElementById('kdd');
 const kdTxt=t=>esc(t).replace(/\{\{(.*?)\}\}/g,'<b>$1</b>').replace(/\s*\n\s*/g,'<br>');
 function kdLoc(k){
+  if(ACQ[k.n])return [].concat(ACQ[k.n]).map(esc).join('<br>');
   if(!k.loc.length)return '서식지 없음';
   const g={};k.loc.forEach(c=>{const [r,s2]=LOCN[c];(g[r]=g[r]||[]).push(s2);});
   const t=Object.keys(g).map(r=>g[r].length===LOCSUM[r]?esc(r)+' 전 지역':esc(r)+' ('+g[r].map(esc).join(', ')+')').join('<br>');
@@ -780,7 +785,7 @@ function openK(no){
   const hasSk=!!(SKILL[no]||PASSIVE[no]||NORMAL[no]||VERSUS[no]);
   kdNo=no;if(!VERSUS[no])kdMode='battle';
   let h=`<div class="kdh">${k.boss?`<img src="data:image/jpeg;base64,${BOSSIMG}" alt="" width="72" height="72" style="image-rendering:auto;border-radius:10px">`:IMG[no]?`<img src="data:image/png;base64,${IMG[no]}" alt="" width="72" height="72">`:''}<div class="kdi"><div class="kdn">${k.boss?'필드보스':'No.'+esc(no)}</div><h3 id="kdt">${esc(k.name)}</h3><div class="kdt">${tags}</div></div><button type="button" class="clear kdx" data-kclose="1" aria-label="닫기">✕</button></div><div class="kdb">`;
-  h+=sec('서식지',`<div class="kst">${kdLoc(k)}</div>`);
+  h+=sec(ACQ[k.n]?'획득처':'서식지',`<div class="kst">${kdLoc(k)}</div>`);
   if(hasSk){
     h+=`<div class="ktg" role="group" aria-label="스킬 종류"><button type="button" data-kmode="battle" aria-pressed="${kdMode==='battle'}">키보 전투 스킬</button><button type="button" data-kmode="versus" aria-pressed="${kdMode==='versus'}"${VERSUS[no]?'':' disabled'}>키보 대전 스킬</button></div><div id="kdp">${kdPanel(no,kdMode)}</div>`;
   }
