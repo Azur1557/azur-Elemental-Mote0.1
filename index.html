@@ -364,7 +364,7 @@ h1::before{content:"";display:inline-block;width:1.25em;height:1.25em;margin-rig
 <div class="pickbar" id="pickbar" role="group" aria-label="담기 모드"><span class="pl">장비 비교 담기 모드</span><div class="pcol"><button type="button" class="chip" data-m="A" aria-pressed="false">A에 담기</button><button type="button" class="clear rs" data-rs="A" title="A 리셋" aria-label="A 리셋">↺</button></div><div class="pcol"><button type="button" class="chip" data-m="B" aria-pressed="false">B에 담기</button><button type="button" class="clear rs" data-rs="B" title="B 리셋" aria-label="B 리셋">↺</button></div><div class="pcol"><button type="button" class="chip" data-m="P" aria-pressed="false">파밍플랜</button><button type="button" class="clear rs" data-rs="P" title="파밍플랜 비우기" aria-label="파밍플랜 비우기">↺</button></div><span class="ph2" id="pickst">버튼을 활성화하고 카드를 누르면 비교 A, B에 바로 입력됩니다</span></div>
 <div id="eout"></div>
 </main>
-<p class="upd">최종 업데이트: 2026년 12월 24일</p>
+<p class="upd">최종 업데이트: 2026년 12월 25일</p>
 <dialog id="kdd" aria-labelledby="kdt"></dialog>
 <dialog id="eqd" aria-labelledby="eqn"></dialog>
 <dialog id="kpd" aria-labelledby="kpt"><div class="swh"><h3 id="kpt"></h3><input type="search" id="kpq" placeholder="이름(초성 가능), 도감번호로 검색" aria-label="이름(초성 가능), 도감번호로 검색"><label class="kpo"><input type="checkbox" id="kpo"> 효과 있는 키보만</label><button type="button" class="clear" data-kpx>닫기</button></div><div id="kpl"></div></dialog>
@@ -1631,7 +1631,11 @@ document.addEventListener('toggle',eqSaveLater,true);addEventListener('pagehide'
   fndSync();
 })();
 // ---- 장비세팅 시뮬레이터 ----
-const SIMK='azpro.sim',PENK=9/16;
+const SIMK='azpro.sim';
+// 방어 배율 = (공격자 레벨×5+500) ÷ (공격자 레벨×5+500+유효 방어력). 방어력 감소(디버프)가 먼저 적용되고 그 뒤 방어 관통(비율)이 적용된다.
+// 시뮬레이터는 적 방어력을 입력받지 않으므로 기준값을 고정: 적 방어력 1093, 공격자 100레벨(상수 1000). 반환값은 방어 관통·감소가 없을 때 대비 피해 배율.
+const DEF_K=1000,DEF_D=1093;
+const PENF=(p,d)=>{p=Math.min(1,Math.max(0,p||0));d=Math.min(1,Math.max(0,d||0));return (DEF_K+DEF_D)/(DEF_K+DEF_D*(1-d)*(1-p));};
 const SIMD={mode:'non',el:'불',typ:'일반 공격',atk:0,aff:0,bat:0,elem:0,pelem:0,gen:0,cr:0,cd:0,tcr:0,tp:0,tx:0};
 const MULTI=['bat','pelem','gen','cr','cd','tcr','tx'],PARTL=['캐릭터 기본','파티·본인 버프','키보 버프','영자 버프'];
 MULTI.forEach(k=>{for(let i=0;i<4;i++)SIMD[k+'_'+i]=0;});
@@ -1681,7 +1685,7 @@ function simCalc(sel,S0,X0,ct0){
   if(nt){used.add('치명타율|%');used.add('치명타 피해|%');
     const r=Math.min(1,Math.max(0,(S.cr+(KX.cr||0)+g('치명타율|%'))/100)),m=Math.max(1,(S.cd+(KX.cd||0)+g('치명타 피해|%'))/100);crit=1+r*(m-1);cinfo=`치명타율 ${+(r*100).toFixed(2)}% · 피해 ${+(m*100).toFixed(1)}%`;}
   else{used.add('초월 치명타율|%');const r=Math.min(1,Math.max(0,(S.tcr+(KX.tcr||0)+g('초월 치명타율|%'))/100));crit=1+r;cinfo=`초월 치명타율 ${+(r*100).toFixed(2)}% (발생 시 2배)`;}
-  const pen=1+PENK*(g('방어 관통|%')+(KX.dred||0))/100;
+  const penP=Math.min(1,Math.max(0,g('방어 관통|%')/100)),penD=Math.min(1,Math.max(0,(KX.dred||0)/100)),deff=DEF_D*(1-penD)*(1-penP),pen=PENF(penP,penD);
   const kx=k=>KX[k]||0,sg=(...v)=>sfx(v.reduce((x,y)=>x+y,0),2);
   const bd={
     atk:{it:[['입력','장비 제외 공격력 합계',S.atk,'pt'],['키보','키보 공격력(고정)',kx('atkf'),'pt'],['입력','친밀도 공격력 (위 합계에 포함 · 곱해지지 않음)',aff,'pt'],['장비','고정형 공격력 %',fixP,'%'],['장비','장비 공격력(고정)',g('공격력|flat'),'pt'],['입력','전투 중 공격력 버프',S.bat,'%'],['키보','키보 전투 중 버프',kx('bat'),'%'],['장비','버프형 공격력 %',buffP,'%']],res:sfx(atk,1)},
@@ -1689,7 +1693,7 @@ function simCalc(sel,S0,X0,ct0){
     gen:{it:[['입력','피해 증가 합계',S.gen,'%'],['키보','키보 피해 증가',kx('gen')+kx('tgen'),'%'],['장비','파티 전원이 입히는 피해',g('파티 전원이 입히는 피해|%'),'%'],['장비',tk.split('|')[0],g(tk),'%']].concat(nt?[]:[['장비','초월 피해',g('초월 피해|%'),'%']]),res:`합 +${sg(S.gen,kx('gen'),kx('tgen'),ga)}% → ${sfx(gen)}x`},
     pw:{it:[['입력','기본 초월 강도',S.tp,''],['장비','장비 초월 강도(고정)',g('초월 강도|flat'),''],['입력','외부 초월 강도 비율 보정',S.tx,'%'],['키보','키보 초월 강도 비율',kx('tx'),'%'],['장비','장비 초월 강도 %',g('초월 강도|%'),'%']],res:`실효 ${sfx(tpow,1)} → ${sfx(pw,4)}x`},
     crit:{it:(nt?[['입력','치명타율',S.cr,'%'],['키보','키보 치명타율',kx('cr'),'%'],['장비','장비 치명타율',g('치명타율|%'),'%'],['입력','치명타 피해',S.cd,'%'],['키보','키보 치명타 피해',kx('cd'),'%'],['장비','장비 치명타 피해',g('치명타 피해|%'),'%']]:[['입력','초월 치명타율',S.tcr,'%'],['키보','키보 초월 치명타율',kx('tcr'),'%'],['장비','장비 초월 치명타율',g('초월 치명타율|%'),'%']]),res:cinfo+` → ${sfx(crit)}x`},
-    pen:{it:[['장비','방어 관통',g('방어 관통|%'),'%'],['키보','적 방어력 감소 (방어 관통으로 환산)',kx('dred'),'%']],res:`×${+PENK.toFixed(4)} → ${sfx(pen,4)}x`}};
+    pen:{it:[['장비','방어 관통',g('방어 관통|%'),'%'],['키보','적 방어력 감소 (방어 관통으로 환산)',kx('dred'),'%']],res:`적 유효 방어력 ${Math.round(deff)} (기준 ${DEF_D}) → ${sfx(pen,4)}x`}};
   return {t,used,atk,eqAtk,fixP,buffP,elem,gen,pw,tpow,crit,cinfo,pen,bd,idx:atk*elem*gen*pw*crit*pen};
 }
 // ---- 최적 조합 추천 ----
@@ -1753,7 +1757,7 @@ async function recSearch(onProg){
       let crit;
       if(nt){const r=Math.min(1,Math.max(0,(S.cr+t[10]/100)/100)),m=Math.max(1,(S.cd+t[11]/100)/100);crit=1+r*(m-1);}
       else{const r=Math.min(1,Math.max(0,(S.tcr+t[12]/100)/100));crit=1+r;}
-      const idx=atk*elem*gen*pw*crit*(1+PENK*(t[9]/100)/100),w=A.w*B.w*C.w*D.w*F.w;
+      const idx=atk*elem*gen*pw*crit*PENF(t[9]/10000,0),w=A.w*B.w*C.w*D.w*F.w;
       total+=w;leaves++;
       if(top.length===TOP&&idx<top[TOP-1].idx*(1-1e-12))continue;
       let hit=-1;for(let q=0;q<top.length;q++)if(Math.abs(top[q].idx-idx)<=1e-9*idx){hit=q;break;}
@@ -1917,7 +1921,7 @@ function simRender(){
   const un={};[a,b].forEach(c=>c.t.forEach((v,id)=>{if(!v||c.used.has(id))return;const st=STATS.get(id);if(!st)return;
     const r=/ 속성 피해$/.test(st.name)?'선택한 속성이 아님':/^(일반 공격 및 강공 피해|액티브 스킬 및 궁극 스킬 피해)$/.test(st.name)?'선택한 공격 종류가 아님':/^(치명타율|치명타 피해|초월 치명타율|초월 피해)$/.test(st.name)?'현재 타격 유형에서 쓰지 않음':'계산식 없음';
     (un[r]=un[r]||new Set()).add(st.label);}));
-  box.innerHTML=`<div class="sres"><div class="shd">${escH(cnS('A'))} → ${escH(cnS('B'))} 로 바꾸면</div><div class="sbig ${scl(R)}">${spc(R)}</div><div class="ssub">${escH(cnS('B'))} 대비 ${escH(cnS('A'))} ${spc(1/R)} · 방어 관통은 방어력 감소 16% ≈ 딜 +9% 표준값(1%p당 +0.5625%)으로 환산</div></div>
+  box.innerHTML=`<div class="sres"><div class="shd">${escH(cnS('A'))} → ${escH(cnS('B'))} 로 바꾸면</div><div class="sbig ${scl(R)}">${spc(R)}</div><div class="ssub">${escH(cnS('B'))} 대비 ${escH(cnS('A'))} ${spc(1/R)} · 방어 관통·방어력 감소는 적 방어력 1,093 · 공격자 100레벨 기준 방어 배율 공식으로 환산(비선형)</div></div>
 <div class="stw"><table class="st"><thead><tr><th></th><th>${escH(cnS('A'))}</th><th>${escH(cnS('B'))}</th><th>${escH(cnS('B'))}/${escH(cnS('A'))}</th></tr></thead><tbody>${rows.map(r=>`<tr class="rwb" data-bt="sim" data-rk="${r[5]}" tabindex="0"><th>${r[0]}</th><td>${r[3]}</td><td>${r[4]}</td><td class="${scl(r[2]/r[1])}">${spc(r[2]/r[1])}</td></tr>`).join('')}
 <tr class="sx rwb" data-bt="sim" data-rk="crit" tabindex="0"><th>${SIM.mode==='non'?'치명 구성':'초월 치명 구성'}</th><td>${a.cinfo}</td><td>${b.cinfo}</td><td></td></tr>
 <tr class="sx rwb" data-bt="sim" data-rk="idx" tabindex="0"><th class="qw">상대 딜 지수<button type="button" class="qh" aria-label="상대 딜 지수 설명" aria-describedby="qt-idx">?</button><span class="qt" role="tooltip" id="qt-idx"><b>상대 딜 지수</b>이 시뮬레이터의 값은 데미지가 아니라 상대 딜 지수입니다. 두 조합의 비율을 비교하려고 만든 값으로, 실측 데미지값이랑 다릅니다.</span></th><td>${sfx(a.idx,0)}</td><td>${sfx(b.idx,0)}</td><td class="${scl(R)}"><b>${spc(R)}</b></td></tr></tbody></table></div>
@@ -2007,7 +2011,7 @@ function simPng(m){
     y+=44;
     const cl=wrap(`${m.mode} — ${m.A.n}: ${m.crit[0]} / ${m.B.n}: ${m.crit[1]}`,CW,f('',12));cl.forEach((t,i)=>T(t,P,y+14+i*17,f('',12),col.sub));y+=cl.length*17+8;
     }
-    const nl=wrap((m.recs?'':'상대 딜 지수는 실제 데미지가 아니라 두 조합을 비교하기 위한 값입니다. 방어 관통은 방어력 감소 16% ≈ 딜 +9% 표준값으로 환산합니다.')+(m.note?(m.recs?'':' ')+m.note:''),CW,f('',11.5));
+    const nl=wrap((m.recs?'':'상대 딜 지수는 실제 데미지가 아니라 두 조합을 비교하기 위한 값입니다. 방어 관통·방어력 감소는 적 방어력 1,093 · 공격자 100레벨 기준 방어 배율 공식으로 환산합니다.')+(m.note?(m.recs?'':' ')+m.note:''),CW,f('',11.5));
     nl.forEach((t,i)=>T(t,P,y+14+i*16,f('',11.5),col.sub));y+=nl.length*16+P;
     return y;};
   const dpr=2,mc=document.createElement('canvas').getContext('2d');
@@ -2044,7 +2048,7 @@ const KEFF={"001":[["a",null,null,"cr",9.0,"최대치(풀스택)","아군 전원
 // 선천인자 대표인자만 파티·장착자 효과로 등록 (같은 인자는 한 번만 적용 — e[7]로 중첩 판정)
 {const R={'127':[['a',null,null,'bat',2],['a',null,null,'cr',2],['a',null,null,'cd',3]],'128':[['a',null,null,'tx',5],['a',null,null,'tcr',6]],'224':[['a',null,null,'bat',5],['a',null,null,'cr',5],['a',null,['불'],'elem',5]],'221':[['m',null,['바람'],'elem',20]]};
 Object.keys(INNREP).forEach(no=>{const id=INNREP[no],f=INNF[id],tag='선천인자 '+f[0];(KEFF[no]=KEFF[no]||[]).push(...R[id].map(r=>[r[0],r[1],r[2],r[3],r[4],'선천인자: '+f[0],tag+' : '+f[2],tag]));});}
-// 적 방어력 감소(디버프): 방어 관통과 같은 방식으로 환산 (방어력 감소 16% ≈ 딜 +9%)
+// 적 방어력 감소(디버프): 방어 배율 공식에서 방어 관통보다 먼저 적용
 KEFF['116A']=(KEFF['116A']||[]).concat([['e',null,null,'dred',16.0,'최대치(풀스택)','「노바」: 별빛 탄환이 명중할 때마다 적의 방어력을 1.6% 감소시킨다(16초 지속, 최대 10회 중첩 가능)']]);
 const KPN={};Object.keys(KEFF).forEach(no=>{KPN[no]=KEFF[no].map(e=>{const m=(PASSIVE[no]||[]).find(x=>x[1]===e[6]||x[1].includes(e[6]));return m?m[0]:(e[7]||null);});});
 const kNo=n=>parseInt(n,10)*100+(/[A-Z]$/.test(n)?n.charCodeAt(n.length-1)-64:0);
@@ -2119,7 +2123,7 @@ function kOutRender(){
   const rows=simRows(a,b);
   const lst=g=>g.used.length?`<ul class="kul">${g.used.map(u=>`<li class="${u.on&&!u.dup?'':'off'}"><b data-no="${u.no}" tabindex="0">${escH(kName(u.no))}</b> <small>${KRL[u.ri]}</small> ${escH(kEffLabel(u.e))}${u.e[5]?` <small>[${escH(u.e[5])}]</small>`:''}${u.dup?` <small>(${/^선천인자 /.test(u.dup)?'같은 선천인자 효과':'같은 이름의 패시브'} 「${escH(u.dup.replace(/^선천인자 /,''))}」는 이미 적용되어 중첩되지 않음)</small>`:u.on?'':' <small>(현재 타격 유형에서 미적용)</small>'}</li>`).join('')}</ul>`:'<p class="hint">적용되는 효과가 없습니다.</p>';
   box.innerHTML=`<div id="kab">${ab}</div>${dw.length?`<p class="hint fwarn">${dw.map(c=>escH(kN(c))).join('·')}에 같은 키보가 중복되어 있습니다. 중복 장착한 키보는 버프를 한 번만 받는 것으로 계산합니다.</p>`:''}${lw.length?`<p class="hint fwarn">${lw.map(c=>escH(kN(c))).join('·')}에 같은 개체(진화 계열)의 키보가 함께 있습니다. 계산에는 그대로 반영되지만, 최적 조합 추천은 같은 개체를 한 조합에 넣지 않습니다.</p>`:''}
-<div class="sres"><div class="shd">${nA} → ${nB} 로 바꾸면</div><div class="sbig ${scl(R)}">${spc(R)}</div><div class="ssub">${nB} 대비 ${nA} ${spc(1/R)} · 방어 관통은 방어력 감소 16% ≈ 딜 +9% 표준값(1%p당 +0.5625%)으로 환산</div></div>
+<div class="sres"><div class="shd">${nA} → ${nB} 로 바꾸면</div><div class="sbig ${scl(R)}">${spc(R)}</div><div class="ssub">${nB} 대비 ${nA} ${spc(1/R)} · 방어 관통·방어력 감소는 적 방어력 1,093 · 공격자 100레벨 기준 방어 배율 공식으로 환산(비선형)</div></div>
 <div class="stw"><table class="st"><thead><tr><th></th><th>${nA}</th><th>${nB}</th><th>${nB}/${nA}</th></tr></thead><tbody>${rows.map(r=>`<tr class="rwb" data-bt="kibo" data-rk="${r[5]}" tabindex="0"><th>${r[0]}</th><td>${r[3]}</td><td>${r[4]}</td><td class="${scl(r[2]/r[1])}">${spc(r[2]/r[1])}</td></tr>`).join('')}
 <tr class="sx rwb" data-bt="kibo" data-rk="crit" tabindex="0"><th>${KSIM.mode==='non'?'치명 구성':'초월 치명 구성'}</th><td>${a.cinfo}</td><td>${b.cinfo}</td><td></td></tr>
 <tr class="sx rwb" data-bt="kibo" data-rk="idx" tabindex="0"><th class="qw">상대 딜 지수<button type="button" class="qh" aria-label="상대 딜 지수 설명" aria-describedby="qt-kidx">?</button><span class="qt" role="tooltip" id="qt-kidx"><b>상대 딜 지수</b>이 시뮬레이터의 값은 데미지가 아니라 상대 딜 지수입니다. 두 조합의 비율을 비교하려고 만든 값으로, 실측 데미지값이랑 다릅니다.</span></th><td>${sfx(a.idx,0)}</td><td>${sfx(b.idx,0)}</td><td class="${scl(R)}"><b>${spc(R)}</b></td></tr></tbody></table></div>
