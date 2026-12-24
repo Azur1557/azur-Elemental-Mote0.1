@@ -1681,7 +1681,7 @@ function simCalc(sel,S0,X0,ct0){
   if(nt){used.add('치명타율|%');used.add('치명타 피해|%');
     const r=Math.min(1,Math.max(0,(S.cr+(KX.cr||0)+g('치명타율|%'))/100)),m=Math.max(1,(S.cd+(KX.cd||0)+g('치명타 피해|%'))/100);crit=1+r*(m-1);cinfo=`치명타율 ${+(r*100).toFixed(2)}% · 피해 ${+(m*100).toFixed(1)}%`;}
   else{used.add('초월 치명타율|%');const r=Math.min(1,Math.max(0,(S.tcr+(KX.tcr||0)+g('초월 치명타율|%'))/100));crit=1+r;cinfo=`초월 치명타율 ${+(r*100).toFixed(2)}% (발생 시 2배)`;}
-  const pen=1+PENK*g('방어 관통|%')/100;
+  const pen=1+PENK*(g('방어 관통|%')+(KX.dred||0))/100;
   const kx=k=>KX[k]||0,sg=(...v)=>sfx(v.reduce((x,y)=>x+y,0),2);
   const bd={
     atk:{it:[['입력','장비 제외 공격력 합계',S.atk,'pt'],['키보','키보 공격력(고정)',kx('atkf'),'pt'],['입력','친밀도 공격력 (위 합계에 포함 · 곱해지지 않음)',aff,'pt'],['장비','고정형 공격력 %',fixP,'%'],['장비','장비 공격력(고정)',g('공격력|flat'),'pt'],['입력','전투 중 공격력 버프',S.bat,'%'],['키보','키보 전투 중 버프',kx('bat'),'%'],['장비','버프형 공격력 %',buffP,'%']],res:sfx(atk,1)},
@@ -1689,7 +1689,7 @@ function simCalc(sel,S0,X0,ct0){
     gen:{it:[['입력','피해 증가 합계',S.gen,'%'],['키보','키보 피해 증가',kx('gen')+kx('tgen'),'%'],['장비','파티 전원이 입히는 피해',g('파티 전원이 입히는 피해|%'),'%'],['장비',tk.split('|')[0],g(tk),'%']].concat(nt?[]:[['장비','초월 피해',g('초월 피해|%'),'%']]),res:`합 +${sg(S.gen,kx('gen'),kx('tgen'),ga)}% → ${sfx(gen)}x`},
     pw:{it:[['입력','기본 초월 강도',S.tp,''],['장비','장비 초월 강도(고정)',g('초월 강도|flat'),''],['입력','외부 초월 강도 비율 보정',S.tx,'%'],['키보','키보 초월 강도 비율',kx('tx'),'%'],['장비','장비 초월 강도 %',g('초월 강도|%'),'%']],res:`실효 ${sfx(tpow,1)} → ${sfx(pw,4)}x`},
     crit:{it:(nt?[['입력','치명타율',S.cr,'%'],['키보','키보 치명타율',kx('cr'),'%'],['장비','장비 치명타율',g('치명타율|%'),'%'],['입력','치명타 피해',S.cd,'%'],['키보','키보 치명타 피해',kx('cd'),'%'],['장비','장비 치명타 피해',g('치명타 피해|%'),'%']]:[['입력','초월 치명타율',S.tcr,'%'],['키보','키보 초월 치명타율',kx('tcr'),'%'],['장비','장비 초월 치명타율',g('초월 치명타율|%'),'%']]),res:cinfo+` → ${sfx(crit)}x`},
-    pen:{it:[['장비','방어 관통',g('방어 관통|%'),'%']],res:`×${+PENK.toFixed(4)} → ${sfx(pen,4)}x`}};
+    pen:{it:[['장비','방어 관통',g('방어 관통|%'),'%'],['키보','적 방어력 감소 (방어 관통으로 환산)',kx('dred'),'%']],res:`×${+PENK.toFixed(4)} → ${sfx(pen,4)}x`}};
   return {t,used,atk,eqAtk,fixP,buffP,elem,gen,pw,tpow,crit,cinfo,pen,bd,idx:atk*elem*gen*pw*crit*pen};
 }
 // ---- 최적 조합 추천 ----
@@ -2044,6 +2044,8 @@ const KEFF={"001":[["a",null,null,"cr",9.0,"최대치(풀스택)","아군 전원
 // 선천인자 대표인자만 파티·장착자 효과로 등록 (같은 인자는 한 번만 적용 — e[7]로 중첩 판정)
 {const R={'127':[['a',null,null,'bat',2],['a',null,null,'cr',2],['a',null,null,'cd',3]],'128':[['a',null,null,'tx',5],['a',null,null,'tcr',6]],'224':[['a',null,null,'bat',5],['a',null,null,'cr',5],['a',null,['불'],'elem',5]],'221':[['m',null,['바람'],'elem',20]]};
 Object.keys(INNREP).forEach(no=>{const id=INNREP[no],f=INNF[id],tag='선천인자 '+f[0];(KEFF[no]=KEFF[no]||[]).push(...R[id].map(r=>[r[0],r[1],r[2],r[3],r[4],'선천인자: '+f[0],tag+' : '+f[2],tag]));});}
+// 적 방어력 감소(디버프): 방어 관통과 같은 방식으로 환산 (방어력 감소 16% ≈ 딜 +9%)
+KEFF['116A']=(KEFF['116A']||[]).concat([['e',null,null,'dred',16.0,'최대치(풀스택)','「노바」: 별빛 탄환이 명중할 때마다 적의 방어력을 1.6% 감소시킨다(16초 지속, 최대 10회 중첩 가능)']]);
 const KPN={};Object.keys(KEFF).forEach(no=>{KPN[no]=KEFF[no].map(e=>{const m=(PASSIVE[no]||[]).find(x=>x[1]===e[6]||x[1].includes(e[6]));return m?m[0]:(e[7]||null);});});
 const kNo=n=>parseInt(n,10)*100+(/[A-Z]$/.test(n)?n.charCodeAt(n.length-1)-64:0);
 const KLN=new Map();{const par=new Map(D.map(k=>[k.n,k.n])),fd=x=>{while(par.get(x)!==x){par.set(x,par.get(par.get(x)));x=par.get(x);}return x;},un=(a,b)=>par.set(fd(a),fd(b));
@@ -2057,8 +2059,8 @@ const KIN={};D.forEach(k=>{const s=SKILL[k.n];if(!s)return;const m=/(?:아군 �
 const kInTxt=n=>KIN[n]?`${KIN[n][0]} 각인 +${KIN[n][1]}`:'';
 const KK='azpro.kibo',KPK='azpro.kibop',KTK='azpro.kibopt',KM=new Map(D.map(x=>[x.n,x])),KPOOL=D.filter(x=>!x.boss);
 const KRL=['메인 딜러 장착','서브 1 장착','서브 2 장착'],KSC={m:'장착자',a:'아군',e:'적'};
-const KSTAT={bat:'공격력',elem:'속성 피해',gen:'피해 증가',cr:'치명타율',cd:'치명타 피해',tcr:'초월 치명타율',tx:'초월 강도',tgen:'초월 피해',atkf:'공격력(고정)'};
-const KKEYS=['bat','elem','gen','cr','cd','tcr','tx','atkf','tgen'];
+const KSTAT={bat:'공격력',elem:'속성 피해',gen:'피해 증가',cr:'치명타율',cd:'치명타 피해',tcr:'초월 치명타율',tx:'초월 강도',tgen:'초월 피해',atkf:'공격력(고정)',dred:'방어력 감소'};
+const KKEYS=['bat','elem','gen','cr','cd','tcr','tx','atkf','tgen','dred'];
 CNM.X='장비';cmpSel.X={};
 let kspOpen=false;
 let KS={A:['','',''],B:['','',''],nm:{A:'',B:''},ex:[]},KREC=null,kRen='',kpRen=-1,kpTOpen=false;
@@ -2072,7 +2074,7 @@ const kEq=()=>cmpSel.X;
 const kN=c=>KS.nm[c]||'키보 '+c+' 조합';
 const kName=no=>no?KM.get(no).name:'';
 function kBase(K){K=K||KSIM;const o=Object.assign({},K);MULTI.forEach(k=>{const ix=MULTI4.includes(k)?[0,1,3]:[1,3];o[k]=Math.round(ix.reduce((a,i)=>a+(+K[k+'_'+i]||0),0)*1e6)/1e6;});return o;}
-const kRel=nt=>nt?['bat','elem','gen','cr','cd','tx','atkf']:['bat','elem','gen','tcr','tx','atkf','tgen'];
+const kRel=nt=>nt?['bat','elem','gen','cr','cd','tx','atkf','dred']:['bat','elem','gen','tcr','tx','atkf','tgen','dred'];
 function kApplies(e,ri,S){const [sc,ac,de]=e;if(sc==='m'&&ri!==0)return false;if(ac&&!ac.includes(S.el))return false;if(de&&!de.includes(S.el))return false;return true;}
 function kAgg(combo,S){const X={};KKEYS.forEach(k=>X[k]=0);const used=[],rel=kRel(S.mode==='non'),seen=new Set(),sp=new Set();
   combo.forEach((no,ri)=>{if(!no||seen.has(no))return;seen.add(no);const mine=new Set();
@@ -2083,6 +2085,7 @@ function kAgg(combo,S){const X={};KKEYS.forEach(k=>X[k]=0);const used=[],rel=kRe
     mine.forEach(n=>sp.add(n));});
   return {X,used};}
 const kEffLabel=e=>{const [sc,ac,de,k,v]=e;
+  if(k==='dred')return `${KSC[sc]} · 방어력 감소 ${sfx(v,2)}% (방어 관통으로 환산)`;
   const st=k==='recv'?`받는 ${de.join('/')} 속성 피해`:k==='elem'&&de?`${de.join('/')} 속성 피해`:KSTAT[k];
   const cond=ac?` (${ac.join('/')} 속성 아군)`:'';
   return `${KSC[sc]} · ${st} +${sfx(v,2)}${k==='atkf'?'':'%'}${cond}`;};
