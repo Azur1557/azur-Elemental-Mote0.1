@@ -116,6 +116,7 @@ tr.rwb{cursor:help}tr.rwb:hover>*,tr.rwb:focus-visible>*{background:var(--hit)}t
 #scmemo{width:100%;min-height:200px;resize:vertical;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;line-height:1.55}
 .scx{display:flex;justify-content:space-between;gap:8px;color:var(--sub);font-size:.8rem;margin-top:4px}
 .scrb{padding:5px 10px;font-size:.82rem}
+.kbr.on{background:linear-gradient(#ffb347,#e8700a);color:#fff;border-color:transparent;font-weight:700}.kbrt{font-style:normal;color:#e8700a;font-weight:700}
 footer{margin-top:34px;color:var(--sub);font-size:.82rem}
 .upd{max-width:980px;margin:28px auto 0;padding:14px 0 28px;border-top:1px solid var(--line);color:var(--sub);font-size:.8rem;text-align:right}
 .top{max-width:980px;margin:0 auto;padding-top:14px;display:flex;gap:6px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}.top::-webkit-scrollbar{display:none}.top>*{flex:none;white-space:nowrap}
@@ -1676,7 +1677,7 @@ function simCalc(sel,S0,X0,ct0){
   const tk=(S.typ==='일반 공격'||S.typ==='강공')?'일반 공격 및 강공 피해|%':'액티브 스킬 및 궁극 스킬 피해|%';used.add(tk);
   const aff=Math.min(S.aff,A0),preAtk=(A0-aff)*(1+fixP/100)+g('공격력|flat')+aff,eqAtk=preAtk-A0;
   const atk=preAtk*(1+(S.bat+(KX.bat||0)+buffP)/100);
-  const elem=1+(S.elem+S.pelem+(KX.elem||0)+g(simElName(S.el)+'|%')+g('모든 속성 피해|%'))/100;
+  const elem=1+(S.elem+S.pelem+(KX.elem||0)+(KX.brain||0)+g(simElName(S.el)+'|%')+g('모든 속성 피해|%'))/100;
   let ga=g('파티 전원이 입히는 피해|%')+g(tk);if(!nt){ga+=g('초월 피해|%');used.add('초월 피해|%');}
   const gen=1+(S.gen+(KX.gen||0)+(KX.tgen||0)+ga)/100;
   const tpow=(S.tp+g('초월 강도|flat'))*(1+(S.tx+(KX.tx||0)+g('초월 강도|%'))/100);
@@ -1689,7 +1690,7 @@ function simCalc(sel,S0,X0,ct0){
   const kx=k=>KX[k]||0,sg=(...v)=>sfx(v.reduce((x,y)=>x+y,0),2);
   const bd={
     atk:{it:[['입력','장비 제외 공격력 합계',S.atk,'pt'],['키보','키보 공격력(고정)',kx('atkf'),'pt'],['입력','친밀도 공격력 (위 합계에 포함 · 곱해지지 않음)',aff,'pt'],['장비','고정형 공격력 %',fixP,'%'],['장비','장비 공격력(고정)',g('공격력|flat'),'pt'],['입력','전투 중 공격력 버프',S.bat,'%'],['키보','키보 전투 중 버프',kx('bat'),'%'],['장비','버프형 공격력 %',buffP,'%']],res:sfx(atk,1)},
-    elem:{it:[['입력','캐릭터 기본 속성 피해',S.elem,'%'],['입력','파티·외부 속피 + 받속피증',S.pelem,'%'],['키보','키보 속성 피해',kx('elem'),'%'],['장비',simElName(S.el),g(simElName(S.el)+'|%'),'%'],['장비','모든 속성 피해',g('모든 속성 피해|%'),'%']],res:`합 +${sg(S.elem,S.pelem,kx('elem'),g(simElName(S.el)+'|%'),g('모든 속성 피해|%'))}% → ${sfx(elem)}x`},
+    elem:{it:[['입력','캐릭터 기본 속성 피해',S.elem,'%'],['입력','파티·외부 속피 + 받속피증',S.pelem,'%'],['키보','키보 속성 피해',kx('elem'),'%'],['키보','영리한 두뇌',kx('brain'),'%'],['장비',simElName(S.el),g(simElName(S.el)+'|%'),'%'],['장비','모든 속성 피해',g('모든 속성 피해|%'),'%']],res:`합 +${sg(S.elem,S.pelem,kx('elem'),kx('brain'),g(simElName(S.el)+'|%'),g('모든 속성 피해|%'))}% → ${sfx(elem)}x`},
     gen:{it:[['입력','피해 증가 합계',S.gen,'%'],['키보','키보 피해 증가',kx('gen')+kx('tgen'),'%'],['장비','파티 전원이 입히는 피해',g('파티 전원이 입히는 피해|%'),'%'],['장비',tk.split('|')[0],g(tk),'%']].concat(nt?[]:[['장비','초월 피해',g('초월 피해|%'),'%']]),res:`합 +${sg(S.gen,kx('gen'),kx('tgen'),ga)}% → ${sfx(gen)}x`},
     pw:{it:[['입력','기본 초월 강도',S.tp,''],['장비','장비 초월 강도(고정)',g('초월 강도|flat'),''],['입력','외부 초월 강도 비율 보정',S.tx,'%'],['키보','키보 초월 강도 비율',kx('tx'),'%'],['장비','장비 초월 강도 %',g('초월 강도|%'),'%']],res:`실효 ${sfx(tpow,1)} → ${sfx(pw,4)}x`},
     crit:{it:(nt?[['입력','치명타율',S.cr,'%'],['키보','키보 치명타율',kx('cr'),'%'],['장비','장비 치명타율',g('치명타율|%'),'%'],['입력','치명타 피해',S.cd,'%'],['키보','키보 치명타 피해',kx('cd'),'%'],['장비','장비 치명타 피해',g('치명타 피해|%'),'%']]:[['입력','초월 치명타율',S.tcr,'%'],['키보','키보 초월 치명타율',kx('tcr'),'%'],['장비','장비 초월 치명타율',g('초월 치명타율|%'),'%']]),res:cinfo+` → ${sfx(crit)}x`},
@@ -2067,13 +2068,14 @@ const KSTAT={bat:'공격력',elem:'속성 피해',gen:'피해 증가',cr:'치명
 const KKEYS=['bat','elem','gen','cr','cd','tcr','tx','atkf','tgen','dred'];
 CNM.X='장비';cmpSel.X={};
 let kspOpen=false;
-let KS={A:['','',''],B:['','',''],nm:{A:'',B:''},ex:[]},KREC=null,kRen='',kpRen=-1,kpTOpen=false;
+let KS={A:['','',''],B:['','',''],nm:{A:'',B:''},ex:[],br:{A:false,B:false}},KREC=null,kRen='',kpRen=-1,kpTOpen=false;
 const kOk=a=>[0,1,2].map(i=>Array.isArray(a)&&KM.has(a[i])&&!KM.get(a[i]).boss?a[i]:'');
 (()=>{const z=lsGet(KK);if(!z||typeof z!=='object')return;
+  if(z.br&&typeof z.br==='object')['A','B'].forEach(c=>{KS.br[c]=z.br[c]===true;});
   ['A','B'].forEach(c=>{KS[c]=kOk(z[c]);if(z.nm&&typeof z.nm[c]==='string')KS.nm[c]=z.nm[c].slice(0,20);});
   KS.ex=(Array.isArray(z.ex)?z.ex:[]).filter(n=>KM.has(n)&&!KM.get(n).boss);
   (z.X||[]).forEach(n=>{const p=byName(n);if(p)cmpSel.X[p.k]=p;});})();
-function kSave(){lsSet(KK,{A:KS.A,B:KS.B,X:nm(cmpSel.X),nm:KS.nm,ex:KS.ex});}
+function kSave(){lsSet(KK,{A:KS.A,B:KS.B,X:nm(cmpSel.X),nm:KS.nm,ex:KS.ex,br:KS.br});}
 const kEq=()=>cmpSel.X;
 const kN=c=>KS.nm[c]||'키보 '+c+' 조합';
 const kName=no=>no?KM.get(no).name:'';
@@ -2094,7 +2096,10 @@ const kEffLabel=e=>{const [sc,ac,de,k,v]=e;
   const cond=ac?` (${ac.join('/')} 속성 아군)`:'';
   return `${KSC[sc]} · ${st} +${sfx(v,2)}${k==='atkf'?'':'%'}${cond}`;};
 const kPic=(no,c)=>IMG[no]?`<img class="${c||'kimg'}" data-no="${no}" src="data:image/png;base64,${IMG[no]}" alt="" width="32" height="32">`:'<span class="kimg none"></span>';
-function kCalc(combo,S,sel,ct){const g=kAgg(combo,S);return {r:simCalc(sel,S,g.X,ct),g};}
+// 영리한 두뇌: 해당 비교 조합에 속성 피해 +15%(합연산)를 추가한다
+const KBRAIN=15,KBRN='영리한 두뇌';
+function kCalc(combo,S,sel,ct,br){const g=kAgg(combo,S);if(br)g.X.brain=KBRAIN;return {r:simCalc(sel,S,g.X,ct),g};}
+const kAX=(c,S)=>{const X=kAgg(KS[c],S).X;if(KS.br[c])X.brain=KBRAIN;return X;};
 // ---- 캐릭터 입력값 (키보 제외) ----
 function kInit(){
   $('kin').innerHTML=simFormHtml('k_',true);$('k_sel2').value=KSIM.el;$('k_styp').value=KSIM.typ;kPreRender();
@@ -2116,12 +2121,12 @@ function kEqRender(){
 function kOutRender(){
   const box=$('kout');if(!box)return;
   const S=kBase(),sel=kEq(),eqn=SK.map(k=>sel[k]).filter(Boolean).map(p=>p.name);
-  const ab=['A','B'].map(c=>{const l=KS[c].filter(Boolean).map(kName);return `<div class="sabr"><b>${escH(kN(c))}</b><span>${l.length?escH(l.join(' · ')):'키보 없음'}</span></div>`;}).join('')+`<div class="sabr"><b>장비</b><span>${eqn.length?escH(eqn.join(' · ')):'비어 있음 (장비 없이 계산)'}</span></div>`;
+  const ab=['A','B'].map(c=>{const l=KS[c].filter(Boolean).map(kName);return `<div class="sabr"><b>${escH(kN(c))}</b><span>${(l.length?escH(l.join(' · ')):'키보 없음')+(KS.br[c]?` · <em class="kbrt">${KBRN} 속성 피해 +${KBRAIN}%</em>`:'')}</span></div>`;}).join('')+`<div class="sabr"><b>장비</b><span>${eqn.length?escH(eqn.join(' · ')):'비어 있음 (장비 없이 계산)'}</span></div>`;
   if(!(KSIM.atk>0)){box.innerHTML=`<div id="kab">${ab}</div><p class="hint fwarn">기준 공격력을 입력하면 딜 지수가 계산됩니다.</p>`;return;}
-  const ct=cmpTotals(sel),A=kCalc(KS.A,S,sel,ct),B=kCalc(KS.B,S,sel,ct),a=A.r,b=B.r,R=b.idx/a.idx,nA=escH(kN('A')),nB=escH(kN('B'));rtHide();BDS.kibo={A:a,B:b,nA:kN('A'),nB:kN('B')};
+  const ct=cmpTotals(sel),A=kCalc(KS.A,S,sel,ct,KS.br.A),B=kCalc(KS.B,S,sel,ct,KS.br.B),a=A.r,b=B.r,R=b.idx/a.idx,nA=escH(kN('A')),nB=escH(kN('B'));rtHide();BDS.kibo={A:a,B:b,nA:kN('A'),nB:kN('B')};
   const dw=['A','B'].filter(c=>{const l=KS[c].filter(Boolean);return new Set(l).size<l.length;}),lw=['A','B'].filter(c=>{const l=KS[c].filter(Boolean);return new Set(l).size===l.length&&new Set(l.map(kLine)).size<l.length;});
   const rows=simRows(a,b);
-  const lst=g=>g.used.length?`<ul class="kul">${g.used.map(u=>`<li class="${u.on&&!u.dup?'':'off'}"><b data-no="${u.no}" tabindex="0">${escH(kName(u.no))}</b> <small>${KRL[u.ri]}</small> ${escH(kEffLabel(u.e))}${u.e[5]?` <small>[${escH(u.e[5])}]</small>`:''}${u.dup?` <small>(${/^선천인자 /.test(u.dup)?'같은 선천인자 효과':'같은 이름의 패시브'} 「${escH(u.dup.replace(/^선천인자 /,''))}」는 이미 적용되어 중첩되지 않음)</small>`:u.on?'':' <small>(현재 타격 유형에서 미적용)</small>'}</li>`).join('')}</ul>`:'<p class="hint">적용되는 효과가 없습니다.</p>';
+  const lst=(g,c)=>(g.used.length||KS.br[c])?`<ul class="kul">${KS.br[c]?`<li><b>${KBRN}</b> <small>조합 버튼</small> 속성 피해 +${KBRAIN}%</li>`:''}${g.used.map(u=>`<li class="${u.on&&!u.dup?'':'off'}"><b data-no="${u.no}" tabindex="0">${escH(kName(u.no))}</b> <small>${KRL[u.ri]}</small> ${escH(kEffLabel(u.e))}${u.e[5]?` <small>[${escH(u.e[5])}]</small>`:''}${u.dup?` <small>(${/^선천인자 /.test(u.dup)?'같은 선천인자 효과':'같은 이름의 패시브'} 「${escH(u.dup.replace(/^선천인자 /,''))}」는 이미 적용되어 중첩되지 않음)</small>`:u.on?'':' <small>(현재 타격 유형에서 미적용)</small>'}</li>`).join('')}</ul>`:'<p class="hint">적용되는 효과가 없습니다.</p>';
   box.innerHTML=`<div id="kab">${ab}</div>${dw.length?`<p class="hint fwarn">${dw.map(c=>escH(kN(c))).join('·')}에 같은 키보가 중복되어 있습니다. 중복 장착한 키보는 버프를 한 번만 받는 것으로 계산합니다.</p>`:''}${lw.length?`<p class="hint fwarn">${lw.map(c=>escH(kN(c))).join('·')}에 같은 개체(진화 계열)의 키보가 함께 있습니다. 계산에는 그대로 반영되지만, 최적 조합 추천은 같은 개체를 한 조합에 넣지 않습니다.</p>`:''}
 <div class="sres"><div class="shd">${nA} → ${nB} 로 바꾸면</div><div class="sbig ${scl(R)}">${spc(R)}</div><div class="ssub">${nB} 대비 ${nA} ${spc(1/R)} · 방어 관통·방어력 감소는 적 방어력 1,093 · 공격자 100레벨 기준 방어 배율 공식으로 환산(비선형)</div></div>
 <div class="stw"><table class="st"><thead><tr><th></th><th>${nA}</th><th>${nB}</th><th>${nB}/${nA}</th></tr></thead><tbody>${rows.map(r=>`<tr class="rwb" data-bt="kibo" data-rk="${r[5]}" tabindex="0"><th>${r[0]}</th><td>${r[3]}</td><td>${r[4]}</td><td class="${scl(r[2]/r[1])}">${spc(r[2]/r[1])}</td></tr>`).join('')}
@@ -2129,24 +2134,24 @@ function kOutRender(){
 <tr class="sx rwb" data-bt="kibo" data-rk="idx" tabindex="0"><th class="qw">상대 딜 지수<button type="button" class="qh" aria-label="상대 딜 지수 설명" aria-describedby="qt-kidx">?</button><span class="qt" role="tooltip" id="qt-kidx"><b>상대 딜 지수</b>이 시뮬레이터의 값은 데미지가 아니라 상대 딜 지수입니다. 두 조합의 비율을 비교하려고 만든 값으로, 실측 데미지값이랑 다릅니다.</span></th><td>${sfx(a.idx,0)}</td><td>${sfx(b.idx,0)}</td><td class="${scl(R)}"><b>${spc(R)}</b></td></tr></tbody></table></div>
 <p class="hint">각 줄에 마우스를 올리면(터치는 줄을 누르면) 입력값·장비·키보가 얼마나 기여했는지 보입니다.</p>
 <p class="sn">키보 효과는 모두 풀스택 기준이며, 캐릭터 입력값의 "키보 버프" 칸은 사용하지 않고 선택한 키보의 효과로 대체합니다. 키보 자신이 입히는 피해는 계산하지 않습니다.</p>
-<details class="sn"><summary>적용된 키보 효과</summary><h5>${nA}</h5>${lst(A.g)}<h5>${nB}</h5>${lst(B.g)}</details>
+<details class="sn"><summary>적용된 키보 효과</summary><h5>${nA}</h5>${lst(A.g,'A')}<h5>${nB}</h5>${lst(B.g,'B')}</details>
 <div class="sexp"><button type="button" class="clear" data-sexp="txt">결과 텍스트 복사</button><button type="button" class="clear" data-sexp="img">결과 이미지 저장 (PNG)</button><span class="hint" id="ksexst" role="status" aria-live="polite">캐릭터 입력값이 함께 담깁니다</span></div>`;
 }
 const KROLE=['메인 딜러','서브 1','서브 2'];
 function kSnap(){
-  const S=kBase(),sel=kEq(),ct=cmpTotals(sel),A=kCalc(KS.A,S,sel,ct),B=kCalc(KS.B,S,sel,ct),nA=kN('A'),nB=kN('B');
+  const S=kBase(),sel=kEq(),ct=cmpTotals(sel),A=kCalc(KS.A,S,sel,ct,KS.br.A),B=kCalc(KS.B,S,sel,ct,KS.br.B),nA=kN('A'),nB=kN('B');
   const eqn=SK.map(k=>sel[k]).filter(Boolean).map(p=>SL[p.k]+' '+p.name).join('  ·  ')||'비어 있음 (장비 없이 계산)';
-  const kl=c=>KS[c].map((no,i)=>no?KROLE[i]+' '+kName(no):'').filter(Boolean).join('  ·  ')||'키보 없음';
-  const fx=g=>{const l=g.used.filter(u=>u.on&&!u.dup).map(u=>`${kName(u.no)} (${KROLE[u.ri]}) ${kEffLabel(u.e)}${u.e[5]?' ['+u.e[5]+']':''}`);return l.length?l.join('\n'):'적용되는 효과 없음';};
+  const kl=c=>(KS[c].map((no,i)=>no?KROLE[i]+' '+kName(no):'').filter(Boolean).join('  ·  ')||'키보 없음')+(KS.br[c]?'  ·  '+KBRN+' ON':'');
+  const fx=(g,c)=>{const l=g.used.filter(u=>u.on&&!u.dup).map(u=>`${kName(u.no)} (${KROLE[u.ri]}) ${kEffLabel(u.e)}${u.e[5]?' ['+u.e[5]+']':''}`);if(KS.br[c])l.unshift(`${KBRN} 속성 피해 +${KBRAIN}% (조합 버튼)`);return l.length?l.join('\n'):'적용되는 효과 없음';};
   return Object.assign({title:'키보세팅 시뮬레이터 결과'},expTime('키보세팅 결과'),
     {inp:expInputs(KSIM,k=>S[k],k=>MULTI4.includes(k)?[0,1,3]:[1,3]),A:{n:nA},B:{n:nB},
-    blocks:[{h:'장비 (두 조합 공통)',it:[{lb:'장비',t:eqn}]},{h:'키보 조합',it:[{lb:nA,t:kl('A')},{lb:nB,t:kl('B')}]},{h:'적용된 키보 효과',it:[{lb:nA,t:fx(A.g)},{lb:nB,t:fx(B.g)}]}],
+    blocks:[{h:'장비 (두 조합 공통)',it:[{lb:'장비',t:eqn}]},{h:'키보 조합',it:[{lb:nA,t:kl('A')},{lb:nB,t:kl('B')}]},{h:'적용된 키보 효과',it:[{lb:nA,t:fx(A.g,'A')},{lb:nB,t:fx(B.g,'B')}]}],
     note:'키보 효과는 모두 풀스택 기준이며, 키보 버프 입력 칸은 사용하지 않고 선택한 키보의 효과로 대체합니다. 키보 자신이 입히는 피해는 계산하지 않습니다.'},expResult(A.r,B.r,nA,nB,KSIM.mode==='non'));
 }
 expBind('kib','ksexst',kSnap);
 function kRecSnap(){
   const [K,names,ex]=JSON.parse(KREC.sig),S=kBase(K),sel={};names.forEach(n=>{const p=byName(n);if(p)sel[p.k]=p;});
-  const ct=cmpTotals(sel),A=KS.A.some(Boolean)?simCalc(sel,S,kAgg(KS.A,S).X,ct).idx:0,top=KREC.groups[0]?KREC.groups[0].idx:0,pc=r=>(r>=1?'+':'−')+Math.abs((r-1)*100).toFixed(2)+'%';
+  const ct=cmpTotals(sel),A=KS.A.some(Boolean)?simCalc(sel,S,kAX('A',S),ct).idx:0,top=KREC.groups[0]?KREC.groups[0].idx:0,pc=r=>(r>=1?'+':'−')+Math.abs((r-1)*100).toFixed(2)+'%';
   const recs=KREC.groups.map((g,gi)=>{const pk=kPick(g),ag=kAgg(pk,S),rel=[`키보 없음 대비 ${pc(g.idx/KREC.base)}`];
     if(A)rel.push(`${kN('A')} 대비 ${pc(g.idx/A)}`);if(gi)rel.push(`1위 대비 ${pc(g.idx/top)}`);
     return {head:`${gi+1}위 · 상대 딜 지수 ${sfx(g.idx,0)}`,sub:rel.join(' · '),lines:pk.map((no,ri)=>{
@@ -2164,7 +2169,7 @@ function kPickHtml(c,i){const no=KS[c][i];
   return `<div class="cr"><span class="cl">${i===0?'메인':'서브 '+i}</span>${no?`<span class="cn cnb kn" data-no="${no}" tabindex="0">${kPic(no)}<b>${escH(kName(no))}</b></span><button type="button" class="clear" data-ksw="${c}${i}" aria-label="${KRL[i]} 다른 키보 선택" title="${KRL[i]} 다른 키보 선택">+</button><button type="button" class="clear" data-kx="${c}${i}" aria-label="${escH(kName(no))} 빼기">×</button>`:`<span class="cn none">— 비어 있음</span><button type="button" class="clear" data-ksw="${c}${i}" aria-label="${KRL[i]} 키보 선택" title="${KRL[i]} 키보 선택">+</button>`}</div>`;}
 function kCmbRender(){
   const box=$('kcmb');if(!box)return;
-  box.innerHTML=`<h2>키보 조합 선택</h2><p class="hint">조합마다 메인 딜러·서브 1·서브 2에 장착할 키보를 고릅니다. 위의 비교 결과에서 A 조합 열은 A 조합 선택에, B 조합 열은 B 조합 선택에만 반응합니다.</p><div class="cgrid kcg">${['A','B'].map(c=>`<div class="cs"><h4>${kRen===c?`<input type="text" class="cnin" data-kcnin="${c}" value="${escH(kN(c))}" maxlength="20" aria-label="키보 ${c} 조합 이름 (Enter 확인, Esc 취소)">`:`<span class="cnm">${escH(kN(c))}</span> <button type="button" class="cnrb" data-kren="${c}" aria-label="${escH(kN(c))} 이름 변경">✎ 이름 변경</button>`}</h4>${[0,1,2].map(i=>kPickHtml(c,i)).join('')}<div class="csb"><button type="button" class="clear" data-kall="${c}">${c} 비우기</button><button type="button" class="clear" data-kcp="${c}">${c==='A'?'B':'A'}로 복사</button></div></div>`).join('')}</div>`;
+  box.innerHTML=`<h2>키보 조합 선택</h2><p class="hint">조합마다 메인 딜러·서브 1·서브 2에 장착할 키보를 고릅니다. 위의 비교 결과에서 A 조합 열은 A 조합 선택에, B 조합 열은 B 조합 선택에만 반응합니다.</p><div class="cgrid kcg">${['A','B'].map(c=>`<div class="cs"><h4>${kRen===c?`<input type="text" class="cnin" data-kcnin="${c}" value="${escH(kN(c))}" maxlength="20" aria-label="키보 ${c} 조합 이름 (Enter 확인, Esc 취소)">`:`<span class="cnm">${escH(kN(c))}</span> <button type="button" class="cnrb" data-kren="${c}" aria-label="${escH(kN(c))} 이름 변경">✎ 이름 변경</button>`}</h4>${[0,1,2].map(i=>kPickHtml(c,i)).join('')}<div class="csb"><button type="button" class="clear" data-kall="${c}">${c} 비우기</button><button type="button" class="clear" data-kcp="${c}">${c==='A'?'B':'A'}로 복사</button><button type="button" class="clear kbr${KS.br[c]?' on':''}" data-kbr="${c}" aria-pressed="${KS.br[c]}" title="켜면 이 조합의 속성 피해 +${KBRAIN}% (합연산)">${KBRN}</button></div></div>`).join('')}</div>`;
 }
 function kcnDone(inp,ok){const c=inp.dataset.kcnin;if(kRen!==c)return;kRen='';if(ok){const v=inp.value.trim().slice(0,20);KS.nm[c]=(!v||v==='키보 '+c+' 조합')?'':v;kSave();}kRender();}
 function kRender(){if($('v-kibo').hidden)return;simSync();kEqRender();kOutRender();kCmbRender();kRecRender();}
@@ -2213,7 +2218,7 @@ function kRecRender(){
   if(KREC){
     if(!KREC.groups.length)h+='<p class="hint fwarn">조건에 맞는 조합이 없습니다. 제외한 키보를 줄여 보세요.</p>';
     if(KREC.sig!==kSig())h+='<p class="hint fwarn">입력값·장비가 바뀌어 이전 결과입니다. 다시 찾아 주세요.</p>';
-    const S=kBase(),A=KS.A.some(Boolean)?simCalc(kEq(),S,kAgg(KS.A,S).X).idx:0,top=KREC.groups[0]?KREC.groups[0].idx:0;
+    const S=kBase(),A=KS.A.some(Boolean)?simCalc(kEq(),S,kAX('A',S)).idx:0,top=KREC.groups[0]?KREC.groups[0].idx:0;
     h+=KREC.groups.map((g,gi)=>{const pk=kPick(g),ag=kAgg(pk,S),ex=pk.map((no,ri)=>{const ci=[g.i,g.j,g.k][ri],m=KREC.C[ci].m,alt=m.filter(x=>x!==no).slice(0,3).map(kName);
       const eff=ag.used.filter(u=>u.ri===ri&&u.on&&!u.dup).map(u=>u.e);
       return `<div class="kri"><span class="cl">${ri===0?'메인':'서브 '+ri}</span>${kPic(no)}<span class="kb"><b data-no="${no}" tabindex="0">${escH(kName(no))}</b><small>${escH([...eff.map(kEffLabel),kInTxt(no)].filter(Boolean).join(' · ')||'적용되는 효과 없음 (아무 키보)')}</small>${alt.length?`<small class="kalt">같은 효과: ${escH(alt.join(', '))}${m.length-1>alt.length?` 외 ${m.length-1-alt.length}종`:''}</small>`:''}</span></div>`;}).join('');
@@ -2245,8 +2250,9 @@ $('kpd').addEventListener('click',e=>{
 $('v-kibo').addEventListener('click',e=>{
   const ks=e.target.closest('[data-ksw]');if(ks){kpOpen(ks.dataset.ksw[0],+ks.dataset.ksw[1]);return;}
   const kx=e.target.closest('[data-kx]');if(kx){KS[kx.dataset.kx[0]][+kx.dataset.kx[1]]='';kSave();kRender();return;}
+  const kbb=e.target.closest('[data-kbr]');if(kbb){const c=kbb.dataset.kbr;KS.br[c]=!KS.br[c];kSave();kRender();return;}
   const ka=e.target.closest('[data-kall]');if(ka){KS[ka.dataset.kall]=['','',''];kSave();kRender();return;}
-  const kc=e.target.closest('[data-kcp]');if(kc){const s=kc.dataset.kcp,d=s==='A'?'B':'A';if(!KS[s].some(Boolean)){toast(`${kN(s)}이 비어 있습니다`);return;}KS[d]=KS[s].slice();kSave();kRender();toast(`${kN(s)} → ${kN(d)} 복사했습니다`);return;}
+  const kc=e.target.closest('[data-kcp]');if(kc){const s=kc.dataset.kcp,d=s==='A'?'B':'A';if(!KS[s].some(Boolean)&&!KS.br[s]){toast(`${kN(s)}이 비어 있습니다`);return;}KS[d]=KS[s].slice();KS.br[d]=KS.br[s];kSave();kRender();toast(`${kN(s)} → ${kN(d)} 복사했습니다`);return;}
   const kr=e.target.closest('[data-kren]');if(kr){kRen=kr.dataset.kren;kCmbRender();const i=$('kcmb').querySelector('[data-kcnin]');if(i){i.focus();i.select();}return;}
   const op=e.target.closest('[data-kopen]');if(op){openD(E[+op.dataset.kopen]);return;}
   const se=e.target.closest('[data-kswe]');if(se){swC='X';swK=se.dataset.kswe;$('swt').textContent=`장비 담기 · ${SL[swK]} 선택`;$('swq').value='';swRender();$('swd').showModal();$('swl').scrollTop=0;$('swd').scrollTop=0;return;}
