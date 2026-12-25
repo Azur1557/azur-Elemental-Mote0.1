@@ -658,7 +658,9 @@ function counts(){
   });
 }
 document.getElementById('clear').onclick=()=>{sel=[];q.value='';render();};
-q.oninput=render;
+// 검색어가 실제로 바뀐 경우에만 다시 그린다 (한글 입력기 확정·포커스 이동 때 같은 값으로 input 이벤트가 오면 카드가 통째로 교체되어 클릭이 어긋나던 문제 방지)
+let lq=q.value;
+q.oninput=()=>{if(q.value!==lq)render();};
 viewSel.onchange=()=>{counts();render();};
 sortSel.onchange=render;
 
@@ -779,12 +781,13 @@ function kdPanel(no,mode){
   if(INNK[no]){const L=INNK[no];h+=sec('선천인자',(L.length>1?`<div class="kdsub">아래 후보 중 1종이 무작위로 부여됩니다</div>`:'')+L.map(id=>{const f=INNF[id];return `<div class="ksp"><div class="ksn"><b>${esc(f[0])}</b>${f[1]?` <span class="kgd">${esc(f[1])}</span>`:''}${INNREP[no]===id?' <span class="kbd">시뮬레이터 적용</span>':''}</div><div class="kst">${esc(f[2])}</div></div>`;}).join(''));}
   return h;
 }
+let kdY=0;
 function openK(no){
   const k=D.find(x=>x.n===no);if(!k)return;
   const tags=k.a.map(t=>`<span class="tag" style="--c:${P[t][1]}" title="${t}" role="img" aria-label="${t}">${P[t][0]}</span>`).join('');
   const sec=(t,b)=>`<section class="kds"><h4>${t}</h4>${b}</section>`;
   const hasSk=!!(SKILL[no]||PASSIVE[no]||NORMAL[no]||VERSUS[no]);
-  kdNo=no;if(!VERSUS[no])kdMode='battle';
+  kdY=scrollY;kdNo=no;if(!VERSUS[no])kdMode='battle';
   let h=`<div class="kdh">${k.boss?`<img src="data:image/jpeg;base64,${BOSSIMG}" alt="" width="72" height="72" style="image-rendering:auto;border-radius:10px">`:IMG[no]?`<img src="data:image/png;base64,${IMG[no]}" alt="" width="72" height="72">`:''}<div class="kdi"><div class="kdn">${k.boss?'필드보스':'No.'+esc(no)}</div><h3 id="kdt">${esc(k.name)}</h3><div class="kdt">${tags}</div></div><button type="button" class="clear kdx" data-kclose="1" aria-label="닫기">✕</button></div><div class="kdb">`;
   h+=sec(ACQ[k.n]?'획득처':'서식지',`<div class="kst">${kdLoc(k)}</div>`);
   if(hasSk){
@@ -794,10 +797,12 @@ function openK(no){
   if(st){const L=['HP','공격력','치명타 확률','치명타 피해','강인성 파괴치','초월 강도','방어력'];
     h+=sec('스탯 <small class="kdsub">100레벨 · 올 SSS · 원맥 강화 완료</small>',`<div class="kgr">${L.map((l,i)=>`<div class="kgi"><span>${l}</span><b>${esc(st[i])}</b></div>`).join('')}</div>`);}
   h+='</div>';
-  kdd.innerHTML=h;hideTip();if(!kdd.open)kdd.showModal();kdd.scrollTop=0;
+  kdd.innerHTML=h;hideTip();if(!kdd.open)kdd.showModal();kdd.scrollTop=0;if(scrollY!==kdY)scrollTo(0,kdY);
 }
 kdd.addEventListener('click',e=>{const m=e.target.closest('[data-kmode]');if(!m||m.disabled)return;kdMode=m.dataset.kmode;kdd.querySelectorAll('[data-kmode]').forEach(b=>b.setAttribute('aria-pressed',String(b===m)));document.getElementById('kdp').innerHTML=kdPanel(kdNo,kdMode);});
 kdd.addEventListener('click',e=>{if(e.target===kdd||e.target.closest('[data-kclose]'))kdd.close();});
+// 상세 창을 닫을 때 목록 스크롤 위치를 그대로 유지 (포커스 복원이 다른 카드로 스크롤시키지 않도록)
+kdd.addEventListener('close',()=>{if(scrollY!==kdY)scrollTo(0,kdY);});
 out.addEventListener('click',e=>{const c=e.target.closest('.card');if(c&&c.dataset.no&&!c.classList.contains('boss'))openK(c.dataset.no);});
 out.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const c=e.target.closest('.card');if(c&&c===e.target&&c.getAttribute('role')==='button'){e.preventDefault();openK(c.dataset.no);}});
 if(matchMedia('(hover:hover)').matches){
@@ -807,9 +812,34 @@ if(matchMedia('(hover:hover)').matches){
 out.addEventListener('focusin',e=>{const c=e.target.closest('.card');if(c)showTip(c);});
 out.addEventListener('focusout',hideTip);
 addEventListener('scroll',hideTip,{passive:true});addEventListener('resize',hideTip);
+// 한글 입력기(IME) 조합 중인 입력칸에서 다른 곳을 누르면 조합이 확정되면서 브라우저가 입력칸 쪽으로 화면을 끌어올린다.
+// 그 사이 마우스 아래 카드가 바뀌어 엉뚱한 카드가 눌리던 문제 → 누르는 동안(떼고 0.3초까지) 스크롤 위치를 고정한다.
+(()=>{let lock=null,tm=0;
+  const isTxt=el=>el&&(el.tagName==='TEXTAREA'||(el.tagName==='INPUT'&&/^(text|search|)$/.test(el.type)));
+  const free=()=>{clearTimeout(tm);lock=null;};
+  document.addEventListener('pointerdown',e=>{const a=document.activeElement;if(isTxt(a)&&!a.contains(e.target)&&e.target!==a){clearTimeout(tm);lock=scrollY;}else free();},true);
+  const rel=()=>{if(lock===null)return;clearTimeout(tm);tm=setTimeout(free,300);};
+  addEventListener('pointerup',rel,true);addEventListener('pointercancel',free,true);addEventListener('hashchange',free);
+  addEventListener('scroll',()=>{if(lock!==null&&scrollY!==lock)scrollTo(0,lock);},{passive:true});
+})();
+// 실제 크롬+한글 입력기에서는 조합 확정(→입력칸으로 화면 끌어올림)이 마우스 누름보다 먼저 일어날 수 있어, 누르는 순간 고정만으로는 부족하다.
+// → 입력칸이 아직 화면에 보이는 '스크롤 시작 시점'(휠·터치·화면 클릭)에 조합 중인 글자를 미리 확정해 두고 포커스는 그대로 유지한다.
+(()=>{let comp=null;
+  document.addEventListener('compositionstart',e=>{comp=e.target;},true);
+  document.addEventListener('compositionend',e=>{if(comp===e.target)comp=null;},true);
+  const flush=()=>{const a=comp;comp=null;if(!a||document.activeElement!==a||!a.blur)return;
+    const y=scrollY,s0=a.selectionStart,s1=a.selectionEnd;
+    a.blur();a.focus({preventScroll:true});
+    try{if(s0!=null)a.setSelectionRange(a.value.length>=s1?s0:a.value.length,a.value.length>=s1?s1:a.value.length);}catch(_){}
+    if(scrollY!==y)scrollTo(0,y);};
+  addEventListener('wheel',flush,{passive:true,capture:true});
+  addEventListener('touchstart',flush,{passive:true,capture:true});
+  document.addEventListener('pointerdown',e=>{if(comp&&e.target!==comp)flush();},true);
+})();
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip();});
 const savePart=()=>{try{localStorage.setItem('azpro.part',JSON.stringify({sel,q:q.value,sort:sortSel.value,view:viewSel.value}));}catch(e){}};
-const _render=render;render=function(){hideTip();_render.apply(this,arguments);savePart();};
+const _render=render;const rkey=()=>JSON.stringify([sel,q.value,sortSel.value,viewSel.value]);let lkey=null;
+render=function(){hideTip();const y=scrollY,k=rkey(),same=k===lkey;_render.apply(this,arguments);lkey=k;lq=q.value;if(same&&scrollY!==y)scrollTo(0,y);savePart();};
 q.addEventListener('input',savePart);sortSel.addEventListener('change',savePart);viewSel.addEventListener('change',savePart);
 try{const z=JSON.parse(localStorage.getItem('azpro.part')||'null');if(z){sel=(Array.isArray(z.sel)?z.sel:[]).filter(k=>P[k]).slice(0,2);q.value=typeof z.q==='string'?z.q:'';
   if([...sortSel.options].some(o=>o.value===z.sort))sortSel.value=z.sort;if([...viewSel.options].some(o=>o.value===z.view))viewSel.value=z.view;}}catch(e){}
