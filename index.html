@@ -260,7 +260,10 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 :is(#sim,#v-kibo) .sr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}:is(#sim,#v-kibo) .sr label,:is(#sim,#v-kibo) .sf{display:flex;flex-direction:column;gap:2px;font-size:.82rem;color:var(--sub)}
 :is(#sim,#v-kibo) select,:is(#sim,#v-kibo) input[type=number]{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);width:100%;box-sizing:border-box}
 :is(#sim,#v-kibo) .sf{margin:7px 0}
-.sfm .sfr{display:grid;grid-template-columns:calc((100% - 12px)/3) 1fr;gap:6px;align-items:start}.sfm3 .sfr{grid-template-columns:calc((100% - 18px)/4) 1fr}.sfm .sft{display:flex;flex-direction:column;gap:2px;min-width:0}.sfm .sft b{display:flex;align-items:center;box-sizing:border-box;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--acc);font:inherit;font-weight:700}.sfm .sfp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.st th.qw{position:relative;white-space:nowrap}:is(#sim,#v-kibo) .st .qt{display:none;position:absolute;left:0;bottom:100%;margin-bottom:6px;width:min(260px,72vw);z-index:20;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);box-shadow:0 6px 20px rgba(0,0,0,.35);font-size:.72rem;font-weight:400;line-height:1.45;white-space:normal;text-align:left;pointer-events:none}:is(#sim,#v-kibo) .st .qt b{display:block;margin-bottom:2px;font-size:.74rem;font-weight:700}:is(#sim,#v-kibo) .st .qh:focus-visible+.qt,:is(#sim,#v-kibo) .st .qh.on+.qt{display:block}@media(hover:hover){:is(#sim,#v-kibo) .st .qh:hover+.qt{display:block}}
+.sfm .sfr{display:grid;grid-template-columns:calc((100% - 12px)/3) 1fr;gap:6px;align-items:start}.sfm3 .sfr{grid-template-columns:calc((100% - 18px)/4) 1fr}
+:is(#sim,#v-kibo) .sr label[hidden]{display:none}:is(#sim,#v-kibo) .dl{margin:4px 0 8px}:is(#sim,#v-kibo) .dlc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}:is(#sim,#v-kibo) .dlc .chip,:is(#sim,#v-kibo) .dlh .chip{padding:6px 12px;font-size:.86rem;border-width:1px}
+:is(#sim,#v-kibo) .dsl{display:grid;grid-template-columns:48px 1fr 46px;align-items:center;gap:8px;margin:4px 0;font-size:.88rem}:is(#sim,#v-kibo) .dsl input[type=range]{width:100%;accent-color:#2f7fd1}:is(#sim,#v-kibo) .dsl output{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+:is(#sim,#v-kibo) .dlt{display:block;color:var(--sub);font-size:.78rem;margin-top:4px}:is(#sim,#v-kibo) .dxr>span em{font-style:normal;font-weight:700;color:var(--ink);margin-left:2px}.sfm .sft{display:flex;flex-direction:column;gap:2px;min-width:0}.sfm .sft b{display:flex;align-items:center;box-sizing:border-box;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--acc);font:inherit;font-weight:700}.sfm .sfp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.st th.qw{position:relative;white-space:nowrap}:is(#sim,#v-kibo) .st .qt{display:none;position:absolute;left:0;bottom:100%;margin-bottom:6px;width:min(260px,72vw);z-index:20;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);box-shadow:0 6px 20px rgba(0,0,0,.35);font-size:.72rem;font-weight:400;line-height:1.45;white-space:normal;text-align:left;pointer-events:none}:is(#sim,#v-kibo) .st .qt b{display:block;margin-bottom:2px;font-size:.74rem;font-weight:700}:is(#sim,#v-kibo) .st .qh:focus-visible+.qt,:is(#sim,#v-kibo) .st .qh.on+.qt{display:block}@media(hover:hover){:is(#sim,#v-kibo) .st .qh:hover+.qt{display:block}}
 .swh{position:sticky;top:0;z-index:1;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 14px;background:var(--panel);border-bottom:1px solid var(--line)}.swh h3{margin:0;flex:1;min-width:140px;font-size:1rem}.swh input{flex:1;min-width:140px;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:.88rem}#swl{display:grid;gap:6px;padding:8px 12px 14px}.swi{display:flex;align-items:center;gap:10px;text-align:left;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}.swi:hover{border-color:var(--acc)}.swi.on{border-color:var(--acc);background:var(--hit)}.swi .eimg{width:40px;height:40px;object-fit:contain;flex:none}.swn{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.swn b{font-size:.92rem}.swn small{color:var(--sub);font-size:.74rem;overflow-wrap:anywhere}.swi em{font-style:normal;font-size:.72rem;color:var(--acc);font-weight:700;white-space:nowrap}
 .sfm .sfp .spc{display:flex;flex-direction:column;gap:2px}.sfm .sfp .spc label{cursor:default}.sfm .sfp input{width:100%;min-width:0}.sfm .sfp{position:relative}.qh{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;margin-left:5px;padding:0;border:1.5px solid var(--sub);border-radius:50%;background:transparent;color:var(--sub);font:700 10px/1 inherit;cursor:help;vertical-align:1px}.qh:hover,.qh:focus-visible{color:var(--ink);border-color:var(--ink)}
 .qh{position:relative}.qh::after{content:"";position:absolute;inset:-7px}.qh:focus-visible{outline:2px solid var(--acc);outline-offset:2px}:is(#sim,#v-kibo) .sfm .qt{display:none;position:absolute;left:0;right:0;bottom:100%;margin-bottom:8px;z-index:20;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);box-shadow:0 6px 20px rgba(0,0,0,.35);font-size:.72rem;font-weight:400;line-height:1.45;white-space:normal;text-align:left;pointer-events:none}:is(#sim,#v-kibo) .sfm .qt b{display:block;margin-bottom:2px;font-size:.74rem;font-weight:700}:is(#sim,#v-kibo) .sfm .qh:focus-visible+.qt,:is(#sim,#v-kibo) .sfm .qh.on+.qt{display:block}@media(hover:hover){:is(#sim,#v-kibo) .sfm .qh:hover+.qt{display:block}}.sfm3 .sfp{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:560px){.sfm .sfr,.sfm3 .sfr{grid-template-columns:1fr}}:is(#sim,#v-kibo) .sf span{color:var(--ink);font-weight:600}:is(#sim,#v-kibo) .sf small{font-size:.74rem}:is(#sim,#v-kibo) [hidden]{display:none}
@@ -271,7 +274,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 :is(#sim,#v-kibo) .sgrid{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
 @media(min-width:900px){:is(#sim,#v-kibo) .sgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}:is(#sim,#v-kibo) .sres2{position:sticky;top:12px}}
 .prs{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:12px}.prs .prh{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}.prs .prh small{color:var(--sub)}.prs .prh b{margin-right:6px}#simpre .prh{display:flex;gap:6px 8px;align-items:baseline;flex-wrap:wrap}.prs .svh{display:flex;gap:8px}.prs .svh input{flex:1;min-width:0}.prs .svi small{color:var(--sub)}.prfold>summary{cursor:pointer;font-weight:700;font-size:.92rem;margin:6px 0 2px}.prfold>summary small{color:var(--sub);font-weight:400;margin-left:6px}.prt{margin-top:8px;border-top:1px solid var(--line);padding-top:6px}.prt summary{cursor:pointer;font-weight:700;font-size:.92rem}.prt summary small{color:var(--sub);font-weight:400;margin-left:6px}.prte{display:flex;gap:10px;align-items:center;margin-top:8px}.prte small{color:var(--sub)}.prt .clear{padding:3px 10px;font-size:.82rem}
-.recbar{display:flex;gap:10px;align-items:center;margin:6px 0}.recbar .chip[disabled]{opacity:.5;cursor:not-allowed}.rec{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px}.rec .rh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.rec .rh small{color:var(--sub)}.rec .rl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:6px 0;font-size:.9rem}.rec .rl span{color:var(--sub)}.rec .rf{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}.rec .rf small{color:var(--sub)}.rnote{margin:6px 0 0;font-size:.72rem;color:var(--sub)}.rec .rf .clear{padding:3px 10px;font-size:.82rem;margin-left:6px}
+.recbar{display:flex;gap:10px;align-items:center;margin:6px 0}.recbar .chip[disabled]{opacity:.5;cursor:not-allowed}.rec{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px}.rec .rh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.rec .rh small{color:var(--sub)}.rec .rl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:6px 0;font-size:.9rem}.rec .rl span{color:var(--sub)}.rec .rl .rln{justify-self:start;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}.rec .rl .rln:hover,.rec .rl .rln:focus-visible{color:var(--blue,#2f7fd1);text-decoration-style:solid}.rec .rf{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}.rec .rf small{color:var(--sub)}.rnote{margin:6px 0 0;font-size:.72rem;color:var(--sub)}.rec .rf .clear{padding:3px 10px;font-size:.82rem;margin-left:6px}
 :is(#sim,#v-kibo) .sp{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:12px 14px}:is(#sim,#v-kibo) .sp h2{margin:0 0 8px;font-size:1.02rem}
 #sab{font-size:.82rem;color:var(--sub);margin-bottom:6px}#sab b{color:var(--ink)}
 #sab a,#sab a:visited{color:#d9780f;font-weight:700;text-underline-offset:3px}#sab a:hover{text-decoration-thickness:2px}#sab a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #sab a,:root:not([data-theme="light"]) #sab a:visited{color:#f0a53a}}:root[data-theme="dark"] #sab a,:root[data-theme="dark"] #sab a:visited{color:#f0a53a}#sab .sabr{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;margin:3px 0}
@@ -368,7 +371,7 @@ h1::before{content:"";display:inline-block;width:1.25em;height:1.25em;margin-rig
 <div class="pickbar" id="pickbar" role="group" aria-label="담기 모드"><span class="pl">장비 비교 담기 모드</span><div class="pcol"><button type="button" class="chip" data-m="A" aria-pressed="false">A에 담기</button><button type="button" class="clear rs" data-rs="A" title="A 리셋" aria-label="A 리셋">↺</button></div><div class="pcol"><button type="button" class="chip" data-m="B" aria-pressed="false">B에 담기</button><button type="button" class="clear rs" data-rs="B" title="B 리셋" aria-label="B 리셋">↺</button></div><div class="pcol"><button type="button" class="chip" data-m="P" aria-pressed="false">파밍플랜</button><button type="button" class="clear rs" data-rs="P" title="파밍플랜 비우기" aria-label="파밍플랜 비우기">↺</button></div><span class="ph2" id="pickst">버튼을 활성화하고 카드를 누르면 비교 A, B에 바로 입력됩니다</span></div>
 <div id="eout"></div>
 </main>
-<p class="upd">최종 업데이트: 2026년 12월 26일</p>
+<p class="upd">최종 업데이트: 2026년 12월 27일</p>
 <dialog id="kdd" aria-labelledby="kdt"></dialog>
 <dialog id="eqd" aria-labelledby="eqn"></dialog>
 <dialog id="kpd" aria-labelledby="kpt"><div class="swh"><h3 id="kpt"></h3><input type="search" id="kpq" placeholder="이름(초성 가능), 도감번호로 검색" aria-label="이름(초성 가능), 도감번호로 검색"><label class="kpo"><input type="checkbox" id="kpo"> 효과 있는 키보만</label><button type="button" class="clear" data-kpx>닫기</button></div><div id="kpl"></div></dialog>
@@ -1707,25 +1710,86 @@ const SIMF=[
   ['tp','기본 초월 강도','장비 제외 · 장비를 모두 벗은 상태의 스탯창 수치 (예: 184)',''],
   ['tx','외부 초월 강도 비율 보정 (%)','장비 제외 · 장비 초월 강도 %와 합연산','']
 ];
-let SIM=Object.assign({},SIMD);
+// ---- 듀얼 속성: 한 번의 타격이 여러 속성으로 나뉘는 캐릭터 (els=[[속성,%],...] 2개 이상일 때만 듀얼, dx=속성별 입력값) ----
+function normDual(o,z){o.els=[];o.dx={};
+  if(z&&Array.isArray(z.els)){const seen=new Set(),U=[];z.els.forEach(x=>{if(Array.isArray(x)&&x[0]&&FEL.includes(x[0])&&!seen.has(x[0])&&Number.isFinite(+x[1])){seen.add(x[0]);U.push([x[0],Math.max(0,Math.min(100,Math.round(+x[1])))]);}});
+    if(U.length>=2){o.els=U;o.el=U[0][0];dualFix(o);}}
+  if(z&&z.dx&&typeof z.dx==='object'){FEL.filter(Boolean).forEach(e=>{const d=z.dx[e];if(d&&typeof d==='object'){const r={};['elem','pelem_1','pelem_2','pelem_3','gen_1','gen_2','gen_3'].forEach(k=>{const n=+d[k];if(Number.isFinite(n)&&n>0)r[k]=n;});o.dx[e]=r;}});}
+  return o;}
+let SIM=Object.assign({},SIMD,{els:[],dx:{}});
 (()=>{const z=lsGet(SIMK);if(!z||typeof z!=='object')return;
   if(z.mode==='trans')SIM.mode='trans';if(FEL.includes(z.el)&&z.el)SIM.el=z.el;if(SIMT.includes(z.typ))SIM.typ=z.typ;
-  Object.keys(SIMD).forEach(k=>{if(typeof SIMD[k]!=='number')return;const n=+z[k];if(Number.isFinite(n))SIM[k]=Math.max(0,n);});simNorm(SIM);})();
-const KSIMK='azpro.kibosim',KSIM=Object.assign({},SIM);
+  Object.keys(SIMD).forEach(k=>{if(typeof SIMD[k]!=='number')return;const n=+z[k];if(Number.isFinite(n))SIM[k]=Math.max(0,n);});simNorm(SIM);normDual(SIM,z);})();
+const KSIMK='azpro.kibosim',KSIM=Object.assign({},SIM,{els:[],dx:{}});
 (()=>{const z=lsGet(KSIMK);if(!z||typeof z!=='object'){lsSet(KSIMK,KSIM);return;}
   Object.assign(KSIM,SIMD);if(z.mode==='trans')KSIM.mode='trans';else KSIM.mode='non';if(FEL.includes(z.el)&&z.el)KSIM.el=z.el;if(SIMT.includes(z.typ))KSIM.typ=z.typ;
-  Object.keys(SIMD).forEach(k=>{if(typeof SIMD[k]!=='number')return;const n=+z[k];if(Number.isFinite(n))KSIM[k]=Math.max(0,n);});simNorm(KSIM);})();
+  Object.keys(SIMD).forEach(k=>{if(typeof SIMD[k]!=='number')return;const n=+z[k];if(Number.isFinite(n))KSIM[k]=Math.max(0,n);});simNorm(KSIM);normDual(KSIM,z);})();
 const simElName=el=>el==='무속성'?'무 속성 피해':el+' 속성 피해';
+const dualOn=S=>!!S&&Array.isArray(S.els)&&S.els.length>=2;
+// 타격 속성 비율: [{e,w}] (w 합계 1, 비율 0%인 속성은 제외). 단일 속성이면 [{e:S.el,w:1}]
+const elWts=S=>{if(!dualOn(S))return [{e:S.el,w:1}];const L=S.els.filter(x=>x[1]>0),t=L.reduce((a,x)=>a+x[1],0);return t?L.map(x=>({e:x[0],w:x[1]/t})):[{e:S.els[0][0],w:1}];};
+const dxIn=(S,e)=>{const d=(S.dx&&S.dx[e])||{};const pr=S.nk?[1,3]:[1,2,3];return {elem:+d.elem||0,pelem:pr.reduce((a,i)=>a+(+d['pelem_'+i]||0),0),gen:pr.reduce((a,i)=>a+(+d['gen_'+i]||0),0)};};
+// 속성별 입력값 포함 목록: [{e,w,elem,pelem}] (듀얼이면 속성별 입력칸, 단일이면 기존 입력칸)
+const elIn=S=>dualOn(S)?elWts(S).map(x=>Object.assign({},x,dxIn(S,x.e))):[{e:S.el,w:1,elem:S.elem,pelem:S.pelem,gen:S.gen}];
+const elTxt=d=>dualOn(d)?d.els.map(x=>x[0]+' '+x[1]+'%').join(' + '):d.el;
+function dualFix(S,lock){const L=S.els,tot=L.reduce((a,x)=>a+x[1],0);if(tot===100)return;
+  if(tot<=0){L.forEach((x,i)=>x[1]=Math.floor(100/L.length)+(i<100%L.length?1:0));return;}
+  const oth=L.map((x,i)=>i).filter(i=>i!==lock),ot=oth.reduce((a,i)=>a+L[i][1],0),R=100-(lock>=0?L[lock][1]:0);
+  if(lock>=0){if(ot<=0)oth.forEach((i,j)=>L[i][1]=Math.floor(R/oth.length)+(j<R%oth.length?1:0));else oth.forEach(i=>L[i][1]=Math.round(L[i][1]*R/ot));}
+  else L.forEach(x=>x[1]=Math.round(x[1]*100/tot));
+  let d=100-L.reduce((a,x)=>a+x[1],0);const ord=oth.slice().sort((a,b)=>L[b][1]-L[a][1]);let q=0;while(d!==0&&ord.length){const i=ord[q%ord.length];if(d<0&&L[i][1]<=0){q++;if(q>ord.length*3)break;continue;}L[i][1]+=d>0?1:-1;d+=d>0?-1:1;q++;}}
+function dualSetPct(S,e,v){const L=S.els,i=L.findIndex(x=>x[0]===e);if(i<0)return;L[i][1]=Math.max(0,Math.min(100,Math.round(v)));dualFix(S,i);}
+function dualToggle(S){
+  if(dualOn(S)){S.el=S.els.slice().sort((a,b)=>b[1]-a[1])[0][0];S.els=[];return;}
+  const o=FEL.filter(Boolean).find(e=>e!==S.el)||'불';S.dx=S.dx||{};
+  if(!S.dx[S.el]){const d={};if(S.elem)d.elem=S.elem;[1,2,3].forEach(i=>{if(S['pelem_'+i])d['pelem_'+i]=S['pelem_'+i];if(S['gen_'+i])d['gen_'+i]=S['gen_'+i];});S.dx[S.el]=d;}
+  S.els=[[S.el,50],[o,50]];}
+function dualChip(S,e){const L=S.els,i=L.findIndex(x=>x[0]===e);
+  if(i>=0){if(L.length<=2)return 'min';L.splice(i,1);dualFix(S);}
+  else{const add=Math.round(100/(L.length+1));L.forEach(x=>x[1]=Math.round(x[1]*(100-add)/100));L.push([e,add]);dualFix(S,L.length-1);}
+  S.el=L[0][0];return '';}
+function dualHtml(S){const on=dualOn(S);
+  let h=`<div class="dlh"><button type="button" class="chip sm" data-dual="tog" aria-pressed="${on}" style="--c:#2f7fd1" title="한 번의 타격이 두 가지 이상의 속성으로 나뉘는 캐릭터(예: 땅 65% · 빛 35%)">듀얼 속성</button></div>`;
+  if(on){h+=`<div class="dlc" role="group" aria-label="듀얼 속성 선택">${FEL.filter(Boolean).map(e=>`<button type="button" class="chip sm" data-dual="el" data-e="${e}" style="--c:#2f7fd1" aria-pressed="${S.els.some(x=>x[0]===e)}">${e}</button>`).join('')}</div>`
+    +S.els.map(([e,p])=>`<label class="dsl"><span>${e}</span><input type="range" min="0" max="100" step="1" value="${p}" data-dsl="${e}" aria-label="${e} 속성 타격 비율"><output data-dout="${e}">${p}%</output></label>`).join('')
+    +`<small class="dlt">속성을 두 가지 이상 고르고 슬라이더로 비율을 정합니다. 한 속성을 끌면 나머지가 남은 비율을 나눠 갖고 합계는 항상 100%입니다. 각 속성 부분은 그 속성의 속성 피해 효과만 받습니다.</small>`;}
+  return h;}
+// 속성별 입력칸 (캐릭터 기본 속성 피해 / 파티·외부 속피 합계)
+function dxHtml(k,l,h,gr,px,nk,S){const prt=nk?[1,3]:[1,2,3];
+  return S.els.map(([e,p])=>{const d=(S.dx&&S.dx[e])||{};
+    if(k==='elem')return `<label class="sf dxr" data-g="${gr}"><span>${l} · <b>${e}</b> <em data-dw="${e}">${p}%</em></span><input type="number" inputmode="decimal" step="any" min="0" data-dx="${e}" data-sk="elem" value="${d.elem||''}" placeholder="0" aria-label="${l} - ${e}"><small>${h}</small></label>`;
+    const tot=prt.reduce((a,i)=>a+(+d[k+'_'+i]||0),0);
+    return `<div class="sf sfm sfm3 dxr" data-g="${gr}" role="group" aria-label="${l} - ${e}"><span>${l} · <b>${e}</b> <em data-dw="${e}">${p}%</em></span><div class="sfr"><output class="sft" data-dtot="${k}@${e}" aria-label="${l} ${e} 합계"><small>합계</small><b>${totTxt(tot)}</b></output><div class="sfp">${prt.map(i=>`<div class="spc"><small><label for="${px}dx-${k}-${e}-${i}">${PARTL[i]}</label></small><input type="number" inputmode="decimal" step="any" min="0" id="${px}dx-${k}-${e}-${i}" data-dx="${e}" data-sk="${k}_${i}" value="${d[k+'_'+i]||''}" placeholder="0" aria-label="${l} - ${e} - ${PARTL[i]}"></div>`).join('')}</div></div><small>${h}</small></div>`;}).join('');}
+// 듀얼에서 속성별로 따로 받는 입력칸: 속성 피해 2종 + (초월 타격일 때만) 피해 증가 합계
+const dxKeys=(r,S)=>r==='elem'||r==='pelem'||(r==='gen'&&S.mode==='trans');
+function dualInput(ev,S,root,done,nk){const t=ev.target;
+  if(t.dataset&&t.dataset.dsl){dualSetPct(S,t.dataset.dsl,+t.value);S.el=S.els[0][0];
+    S.els.forEach(([el,p])=>{const r=root.querySelector(`[data-dsl="${el}"]`);if(r&&r!==t)r.value=p;const o=root.querySelector(`[data-dout="${el}"]`);if(o)o.textContent=p+'%';root.querySelectorAll(`[data-dw="${el}"]`).forEach(x=>x.textContent=p+'%');});
+    done();return true;}
+  if(t.dataset&&t.dataset.dx){const el=t.dataset.dx,k=t.dataset.sk,v=parseFloat(t.value);S.dx=S.dx||{};const d=S.dx[el]=S.dx[el]||{};d[k]=Number.isFinite(v)&&v>0?v:0;
+    const mm=k.match(/^(pelem|gen)_/);if(mm){const tt=root.querySelector(`[data-dtot="${mm[1]}@${el}"] b`);if(tt)tt.textContent=totTxt((nk?[1,3]:[1,2,3]).reduce((a,i)=>a+(+d[mm[1]+'_'+i]||0),0));}
+    done();return true;}
+  return false;}
+function dualClick(ev,S,rebuild){const b=ev.target.closest('[data-dual]');if(!b)return false;
+  if(b.dataset.dual==='tog')dualToggle(S);
+  else if(dualChip(S,b.dataset.e)==='min'){toast('듀얼 속성은 두 가지 이상이 필요합니다. 단일 속성으로 돌아가려면 "듀얼 속성" 버튼을 끄세요');return true;}
+  rebuild();return true;}
 function simCalc(sel,S0,X0,ct0){
   const ct=ct0||cmpTotals(sel),t=ct.m,g=id=>(t.get(id)||0)/100,S=S0||SIM,KX=X0||{},nt=S.mode==='non',A0=S.atk+(KX.atkf||0);
   const buffP=[...(ct.cond.get('공격력|%')||new Map()).values()].reduce((x,y)=>x+y,0)/100,fixP=g('공격력|%')-buffP;
-  const used=new Set(['공격력|%','공격력|flat',simElName(S.el)+'|%','모든 속성 피해|%','파티 전원이 입히는 피해|%','초월 강도|%','초월 강도|flat','방어 관통|%']);
+  const EL=elIn(S),used=new Set(['공격력|%','공격력|flat',...EL.map(x=>simElName(x.e)+'|%'),'모든 속성 피해|%','파티 전원이 입히는 피해|%','초월 강도|%','초월 강도|flat','방어 관통|%']);
   const tk=(S.typ==='일반 공격'||S.typ==='강공')?'일반 공격 및 강공 피해|%':'액티브 스킬 및 궁극 스킬 피해|%';used.add(tk);
   const aff=Math.min(S.aff,A0),preAtk=(A0-aff)*(1+fixP/100)+g('공격력|flat')+aff,eqAtk=preAtk-A0;
   const atk=preAtk*(1+(S.bat+(KX.bat||0)+buffP)/100);
-  const elem=1+(S.elem+S.pelem+(KX.elem||0)+(KX.brain||0)+g(simElName(S.el)+'|%')+g('모든 속성 피해|%'))/100;
+  const inEl=EL.reduce((a,x)=>a+x.w*(x.elem+x.pelem),0),eqEl=EL.reduce((a,x)=>a+x.w*g(simElName(x.e)+'|%'),0);
+  const elem=1+(inEl+(KX.elem||0)+(KX.brain||0)+eqEl+g('모든 속성 피해|%'))/100;
   let ga=g('파티 전원이 입히는 피해|%')+g(tk);if(!nt){ga+=g('초월 피해|%');used.add('초월 피해|%');}
-  const gen=1+(S.gen+(KX.gen||0)+(KX.tgen||0)+ga)/100;
+  // 속성 부분마다 속성 피해 배율과 일반 피해 배율이 다를 수 있다: 타격 속성 조건이 붙은 초월 피해(tg@속성), 그리고 초월 타격 듀얼의 속성별 피해 증가 입력.
+  // 총 피해 = Σ 비율 × 속성 피해 배율 × 일반 피해 배율 이므로, 속성 피해 배율로 가중한 평균을 일반 피해 배율에 반영해 idx = 공격력 × 속성 배율 × 일반 배율 × … 형태를 유지한다
+  const dg=dualOn(S)&&!nt;let TGW=0,GIN=S.gen;
+  if(EL.length===1){TGW=KX['tg@'+EL[0].e]||0;if(dg)GIN=EL[0].gen;}
+  else{let nu=0,ng=0,de=0;EL.forEach(x=>{const ee=1+(x.elem+x.pelem+(KX.elem||0)+(KX.brain||0)+g(simElName(x.e)+'|%')+g('모든 속성 피해|%'))/100;nu+=x.w*ee*(KX['tg@'+x.e]||0);ng+=x.w*ee*(dg?x.gen:0);de+=x.w*ee;});TGW=de?nu/de:0;GIN=dg?(de?ng/de:0):S.gen;}
+  const gen=1+(GIN+(KX.gen||0)+(KX.tgen||0)+TGW+ga)/100;
   const tpow=(S.tp+g('초월 강도|flat'))*(1+(S.tx+(KX.tx||0)+g('초월 강도|%'))/100);
   const pw=nt?1+tpow/4000:1+tpow/100;
   let crit,cinfo;
@@ -1736,8 +1800,12 @@ function simCalc(sel,S0,X0,ct0){
   const kx=k=>KX[k]||0,sg=(...v)=>sfx(v.reduce((x,y)=>x+y,0),2);
   const bd={
     atk:{it:[['입력','장비 제외 공격력 합계',S.atk,'pt'],['키보','키보 공격력(고정)',kx('atkf'),'pt'],['입력','친밀도 공격력 (위 합계에 포함 · 곱해지지 않음)',aff,'pt'],['장비','고정형 공격력 %',fixP,'%'],['장비','장비 공격력(고정)',g('공격력|flat'),'pt'],['입력','전투 중 공격력 버프',S.bat,'%'],['키보','키보 전투 중 버프',kx('bat'),'%'],['장비','버프형 공격력 %',buffP,'%']],res:sfx(atk,1)},
-    elem:{it:[['입력','캐릭터 기본 속성 피해',S.elem,'%'],['입력','파티·외부 속피 + 받속피증',S.pelem,'%'],['키보','키보 속성 피해',kx('elem'),'%'],['키보','영리한 두뇌',kx('brain'),'%'],['장비',simElName(S.el),g(simElName(S.el)+'|%'),'%'],['장비','모든 속성 피해',g('모든 속성 피해|%'),'%']],res:`합 +${sg(S.elem,S.pelem,kx('elem'),kx('brain'),g(simElName(S.el)+'|%'),g('모든 속성 피해|%'))}% → ${sfx(elem)}x`},
-    gen:{it:[['입력','피해 증가 합계',S.gen,'%'],['키보','키보 피해 증가',kx('gen')+kx('tgen'),'%'],['장비','파티 전원이 입히는 피해',g('파티 전원이 입히는 피해|%'),'%'],['장비',tk.split('|')[0],g(tk),'%']].concat(nt?[]:[['장비','초월 피해',g('초월 피해|%'),'%']]),res:`합 +${sg(S.gen,kx('gen'),kx('tgen'),ga)}% → ${sfx(gen)}x`},
+    elem:(()=>{const dl=EL.length>1,tg=x=>dl?` · ${x.e} ${+(x.w*100).toFixed(1)}%`:'',it=[];
+      EL.forEach(x=>{it.push(['입력','캐릭터 기본 속성 피해'+tg(x),x.w*x.elem,'%'],['입력','파티·외부 속피 + 받속피증'+tg(x),x.w*x.pelem,'%']);});
+      it.push(['키보','키보 속성 피해',kx('elem'),'%'],['키보','영리한 두뇌',kx('brain'),'%']);
+      EL.forEach(x=>it.push(['장비',simElName(x.e)+tg(x),x.w*g(simElName(x.e)+'|%'),'%']));it.push(['장비','모든 속성 피해',g('모든 속성 피해|%'),'%']);
+      return {it,res:`합 +${sg(inEl,kx('elem'),kx('brain'),eqEl,g('모든 속성 피해|%'))}% → ${sfx(elem)}x`};})(),
+    gen:{it:[['입력','피해 증가 합계',GIN,'%'],['키보','키보 피해 증가',kx('gen')+kx('tgen')+TGW,'%'],['장비','파티 전원이 입히는 피해',g('파티 전원이 입히는 피해|%'),'%'],['장비',tk.split('|')[0],g(tk),'%']].concat(nt?[]:[['장비','초월 피해',g('초월 피해|%'),'%']]),res:`합 +${sg(GIN,kx('gen'),kx('tgen'),TGW,ga)}% → ${sfx(gen)}x`},
     pw:{it:[['입력','기본 초월 강도',S.tp,''],['장비','장비 초월 강도(고정)',g('초월 강도|flat'),''],['입력','외부 초월 강도 비율 보정',S.tx,'%'],['키보','키보 초월 강도 비율',kx('tx'),'%'],['장비','장비 초월 강도 %',g('초월 강도|%'),'%']],res:`실효 ${sfx(tpow,1)} → ${sfx(pw,4)}x`},
     crit:{it:(nt?[['입력','치명타율',S.cr,'%'],['키보','키보 치명타율',kx('cr'),'%'],['장비','장비 치명타율',g('치명타율|%'),'%'],['입력','치명타 피해',S.cd,'%'],['키보','키보 치명타 피해',kx('cd'),'%'],['장비','장비 치명타 피해',g('치명타 피해|%'),'%']]:[['입력','초월 치명타율',S.tcr,'%'],['키보','키보 초월 치명타율',kx('tcr'),'%'],['장비','장비 초월 치명타율',g('초월 치명타율|%'),'%']]),res:cinfo+` → ${sfx(crit)}x`},
     pen:{it:[['장비','방어 관통',g('방어 관통|%'),'%'],['키보','적 방어력 감소 (방어 관통으로 환산)',kx('dred'),'%']],res:`적 유효 방어력 ${Math.round(deff)} (기준 ${DEF_D}) → ${sfx(pen,4)}x`}};
@@ -1748,10 +1816,11 @@ const lockEls=(ids,on)=>ids.forEach(id=>{const e=$(id);if(e){e.inert=on;e.classL
 let REC=null,recBusy=false,recPg=0;
 function recPgSet(){const v=Math.round(recPg*100),f=$('rpgf'),t=$('rpgt'),b=$('rpgb');if(f)f.style.width=v+'%';if(t)t.textContent=v+'%';if(b)b.setAttribute('aria-valuenow',v);}
 async function recSearch(onProg){
-  const sig0=JSON.stringify(SIM),S=SIM,nt=S.mode==='non',elId=simElName(S.el)+'|%',
+  const sig0=JSON.stringify(SIM),S=SIM,nt=S.mode==='non',ELI=elIn(S),elIds=ELI.map(x=>simElName(x.e)+'|%'),elId=elIds[0],
     tk=(S.typ==='일반 공격'||S.typ==='강공')?'일반 공격 및 강공 피해|%':'액티브 스킬 및 궁극 스킬 피해|%';
-  const REL=['공격력|%','공격력|flat',elId,'모든 속성 피해|%','파티 전원이 입히는 피해|%',tk,'초월 피해|%','초월 강도|%','초월 강도|flat','방어 관통|%','치명타율|%','치명타 피해|%','초월 치명타율|%'];
+  const REL=['공격력|%','공격력|flat',elId,'모든 속성 피해|%','파티 전원이 입히는 피해|%',tk,'초월 피해|%','초월 강도|%','초월 강도|flat','방어 관통|%','치명타율|%','치명타 피해|%','초월 치명타율|%',...elIds.slice(1)];
   const ri=new Map(REL.map((x,i)=>[x,i])),K=REL.length,W=K+1;
+  const dg=dualOn(S)&&!nt,eB=ELI.map(x=>x.elem+x.pelem),gB=ELI.map(x=>x.gen),nE=ELI.length,eI=ELI.map((x,i)=>i?12+i:2),eW=ELI.map(x=>x.w),INB=ELI.reduce((a,x)=>a+x.w*(x.elem+x.pelem),0);
   const OI=new Map(),OT=[],OC=[];
   const optIdx=id=>{if(OI.has(id))return OI.get(id);const A=AFFV[id],st=OPTST[A.t]||[];
     if(!st.some(x=>ri.has(sid(x[0],x[1])))){OI.set(id,-1);return -1;}
@@ -1798,9 +1867,9 @@ async function recSearch(onProg){
         sc[s]=0;}
       const buff=t[K]/100,fixP=t[0]/100-buff,
         preAtk=(S.atk-aff)*(1+fixP/100)+t[1]/100+aff,atk=preAtk*(1+(S.bat+buff)/100),
-        elem=1+(S.elem+S.pelem+t[2]/100+t[3]/100)/100;
+        elem=dg?(()=>{const g2=t[4]/100+t[5]/100+t[6]/100;let v=0;for(let q=0;q<nE;q++)v+=eW[q]*(1+(eB[q]+t[eI[q]]/100+t[3]/100)/100)*(1+(gB[q]+g2)/100);return v;})():1+(nE===1?S.elem+S.pelem+t[2]/100+t[3]/100:(()=>{let v=INB+t[3]/100;for(let q=0;q<nE;q++)v+=eW[q]*t[eI[q]]/100;return v;})())/100;
       let ga=t[4]/100+t[5]/100;if(!nt)ga+=t[6]/100;
-      const gen=1+(S.gen+ga)/100,tpow=(S.tp+t[8]/100)*(1+(S.tx+t[7]/100)/100),pw=nt?1+tpow/4000:1+tpow/100;
+      const gen=dg?1:1+(S.gen+ga)/100,tpow=(S.tp+t[8]/100)*(1+(S.tx+t[7]/100)/100),pw=nt?1+tpow/4000:1+tpow/100;
       let crit;
       if(nt){const r=Math.min(1,Math.max(0,(S.cr+t[10]/100)/100)),m=Math.max(1,(S.cd+t[11]/100)/100);crit=1+r*(m-1);}
       else{const r=Math.min(1,Math.max(0,(S.tcr+t[12]/100)/100));crit=1+r;}
@@ -1834,7 +1903,7 @@ function recRender(){
       const sc=Object.values(g.sel),cn={};sc.forEach(p=>{if(p.k!=='w'&&p.s>=0)cn[p.s]=(cn[p.s]||0)+1;});
       const sl=Object.entries(cn).filter(([,v])=>v>=2).sort((a,b)=>b[1]-a[1]||a[0]-b[0]).map(([si,v])=>`${SETS[si][0]} ${v}`).join(' + ')||'유효한 세트 없음';
       return `<div class="rec"><div class="rh"><b>${i+1}위</b><span>상대 딜 지수 ${sfx(r.idx,0)}</span><small>${rel.join(' · ')}</small></div>
-<div class="rl">${SK.map(k=>`<span>${SL[k]}</span><b>${escH(g.sel[k].name)}</b>`).join('')}</div>
+<div class="rl">${SK.map(k=>`<span>${SL[k]}</span><button type="button" class="rln" data-open="${g.sel[k].i}" title="${escH(g.sel[k].name)} 상세 보기"><b>${escH(g.sel[k].name)}</b></button>`).join('')}</div>
 <div class="rf"><small>세트 구성: ${escH(sl)}${g.count>1?` · 같은 수치의 조합 ${g.count.toLocaleString('ko-KR')}개 (수치에 영향 없는 부위·장비 차이)`:''}</small>
 <span><button type="button" class="clear" data-rec="put" data-g="${i}" data-to="A" title="A에 담겨 있던 내용은 덮어씌워집니다">A에 담기</button><button type="button" class="clear" data-rec="put" data-g="${i}" data-to="B" title="B에 담겨 있던 내용은 덮어씌워집니다">B에 담기</button></span></div></div>`;}).join('');
     if(REC.groups.length)h+=`<div class="sexp"><button type="button" class="clear" data-rexp="txt">추천 결과 텍스트 복사</button><button type="button" class="clear" data-rexp="img">추천 결과 이미지 저장 (PNG)</button><span class="hint" id="rexst" role="status" aria-live="polite">탐색 시점의 캐릭터 입력값이 함께 담깁니다</span></div>`;
@@ -1843,6 +1912,7 @@ function recRender(){
   box.innerHTML=h;
 }
 $('simrec').addEventListener('click',async e=>{
+  const op=e.target.closest('[data-open]');if(op){openD(E[+op.dataset.open]);return;}
   const b=e.target.closest('[data-rec]');if(!b)return;
   if(b.dataset.rec==='run'){if(recBusy||!(SIM.atk>0))return;recBusy=true;recPg=0;lockEls(['simin','simpre'],true);recRender();await new Promise(r=>setTimeout(r,30));
     try{REC=await recSearch(f=>{recPg=f;recPgSet();});}
@@ -1859,7 +1929,7 @@ const fmtT=ms=>{const d=new Date(ms),z=n=>String(n).padStart(2,'0');return `${d.
 function preRender(){
   const box=$('simpre');if(!box)return;
   const l=lsGet(SIMPK)||[];
-  const sum=(d,c)=>`${d.mode==='trans'?'초월 타격':'비-초월'} · ${d.el} · ${d.typ}${d.atk?` · 공격력 ${(+d.atk).toLocaleString('ko-KR')}`:''}${c?` · A ${c.A.length}/5 · B ${c.B.length}/5`:''}`;
+  const sum=(d,c)=>`${d.mode==='trans'?'초월 타격':'비-초월'} · ${elTxt(d)} · ${d.typ}${d.atk?` · 공격력 ${(+d.atk).toLocaleString('ko-KR')}`:''}${c?` · A ${c.A.length}/5 · B ${c.B.length}/5`:''}`;
   box.innerHTML=`<div class="prh"><b>입력값 프리셋</b><small>현재 입력값을 이름을 붙여 저장해 두고 불러옵니다</small></div>
 <div class="svh"><input type="text" id="prn" maxlength="30" placeholder="프리셋 이름 (예: 캐릭터명)" aria-label="프리셋 이름"><button type="button" class="clear" data-pr="save">프리셋 저장</button></div>
 ${l.length?`<details class="prfold" id="prf"${FOLD.pre?' open':''}><summary>저장된 프리셋 <small>${l.length}개</small></summary><div class="prl">`:'<div class="prl">'}${l.length?l.map((x,i)=>`<div class="svi">${prRen===i?`<input type="text" class="cnin svin" data-prin="${i}" value="${escH(x.n)}" maxlength="30" aria-label="프리셋 이름 (Enter 확인, Esc 취소)">`:`<b>${escH(x.n)}</b>`}<small>${escH(sum(x.d,x.c))}</small>${prRen===i?'':`<button type="button" class="clear" data-pr="ren" data-i="${i}" aria-label="${escH(x.n)} 이름 변경">✎ 이름 변경</button>`}<button type="button" class="clear" data-pr="load" data-i="${i}">불러오기</button><button type="button" class="clear" data-pr="over" data-i="${i}" aria-label="${escH(x.n)} 현재 입력값으로 덮어쓰기">덮어쓰기</button><button type="button" class="clear" data-pr="del" data-i="${i}" aria-label="${escH(x.n)} 삭제">삭제</button></div>`).join(''):'<p class="df0 svn">저장된 프리셋이 없습니다. 입력값을 채운 뒤 이름을 붙여 저장해 보세요.</p>'}</div>${l.length?'</details>':''}${(()=>{const t=lsGet(SIMTK)||[];return t.length?`<details class="prt" id="prt"${prTOpen?' open':''}><summary>휴지통 <small>${t.length}개 · 삭제한 프리셋을 복구할 수 있습니다</small></summary>${t.map((x,i)=>`<div class="svi"><b>${escH(x.n)}</b><small>${escH(sum(x.d,x.c))} · ${fmtT(x.t)} 삭제</small><button type="button" class="clear" data-pr="rest" data-i="${i}" aria-label="${escH(x.n)} 복구">복구</button><button type="button" class="clear" data-pr="purge" data-i="${i}" aria-label="${escH(x.n)} 완전 삭제">완전 삭제</button></div>`).join('')}<div class="prte"><button type="button" class="clear" data-pr="empty">휴지통 비우기</button><small>최근 ${TRASHMAX}개까지만 보관합니다</small></div></details>`:'';})()}`;
@@ -1873,7 +1943,7 @@ function preLoad(d){
     else if(k==='mode'){if(v==='non'||v==='trans')o[k]=v;}
     else if(k==='el'){if(FEL.includes(v))o[k]=v;}
     else if(k==='typ'){if(SIMT.includes(v))o[k]=v;}});
-  Object.assign(SIM,simNorm(o));lsSet(SIMK,SIM);simInit();simRender();
+  normDual(o,d);Object.assign(SIM,simNorm(o));lsSet(SIMK,SIM);simInit();simRender();
 }
 function preDone(inp,ok){const i=+inp.dataset.prin;if(prRen!==i)return;prRen=-1;
   if(ok){const l=lsGet(SIMPK)||[],x=l[i],v=inp.value.trim().slice(0,30);
@@ -1881,14 +1951,14 @@ function preDone(inp,ok){const i=+inp.dataset.prin;if(prRen!==i)return;prRen=-1;
   preRender();}
 $('simpre').addEventListener('click',e=>{
   const b=e.target.closest('[data-pr]');if(!b)return;const l=lsGet(SIMPK)||[],a=b.dataset.pr;
-  if(a==='save'){const inp=$('prn'),n=(inp.value.trim()||`프리셋 ${l.length+1}`).slice(0,30),it={n,d:Object.assign({},SIM),c:cmpSnap()},i=l.findIndex(x=>x.n===n);
+  if(a==='save'){const inp=$('prn'),n=(inp.value.trim()||`프리셋 ${l.length+1}`).slice(0,30),it={n,d:JSON.parse(JSON.stringify(SIM)),c:cmpSnap()},i=l.findIndex(x=>x.n===n);
     if(i>=0){l[i]=it;}else l.push(it);
     if(!lsSet(SIMPK,l)){toast('브라우저 저장소를 사용할 수 없어 저장하지 못했습니다');return;}
     preRender();toast(i>=0?`"${n}" 프리셋을 덮어썼습니다`:`"${n}" 프리셋을 저장했습니다`);}
   else if(a==='load'){const x=l[+b.dataset.i];if(!x)return;if(x.c)cmpApply(x.c);preLoad(x.d);toast(`"${x.n}" 프리셋을 불러왔습니다${x.c?' (장비 비교 포함)':''}`);}
   else if(a==='ren'){prRen=+b.dataset.i;preRender();const i=$('simpre').querySelector('[data-prin]');if(i){i.focus();i.select();}}
   else if(a==='del'){const x=l[+b.dataset.i];if(!x)return;l.splice(+b.dataset.i,1);lsSet(SIMPK,l);trashAdd(x);preRender();toast(`"${x.n}" 프리셋을 휴지통으로 옮겼습니다`);}
-  else if(a==='over'){const x=l[+b.dataset.i];if(!x)return;l[+b.dataset.i]={n:x.n,d:Object.assign({},SIM),c:cmpSnap()};
+  else if(a==='over'){const x=l[+b.dataset.i];if(!x)return;l[+b.dataset.i]={n:x.n,d:JSON.parse(JSON.stringify(SIM)),c:cmpSnap()};
     if(!lsSet(SIMPK,l)){toast('브라우저 저장소를 사용할 수 없어 저장하지 못했습니다');return;}
     preRender();toast(`"${x.n}" 프리셋을 현재 입력값으로 덮어썼습니다`);}
   else if(a==='rest'){const t=lsGet(SIMTK)||[],x=t[+b.dataset.i];if(!x)return;let n=x.n,k=2;while(l.some(y=>y.n===n))n=`${x.n} (복구${k>2?' '+(k-1):''})`.slice(0,40),k++;
@@ -1906,8 +1976,9 @@ function simFormHtml(px,nk){
   const SS=nk?KSIM:SIM;
   const f=([k,l,h,gr])=>MULTI.includes(k)?`<div class="sf sfm${MULTI4.includes(k)&&!nk?'':' sfm3'}" data-g="${gr}" role="group" aria-label="${l}"><span>${l}</span><div class="sfr"><output class="sft" data-tot="${k}" aria-label="${l} 합계"><small>합계</small><b>${totTxt((nk?kBase():SS)[k]||0)}</b></output><div class="sfp">${PARTL.map((pl,i)=>(!MULTI4.includes(k)&&i===0)||(nk&&i===2)?'':`<div class="spc"><small><label for="${px}sk-${k}-${i}">${pl}</label><button type="button" class="qh" aria-label="${pl} 설명" aria-describedby="${px}qt-${k}-${i}">?</button><span class="qt" role="tooltip" id="${px}qt-${k}-${i}"><b>${pl}</b>${PARTT[i]}</span></small><input type="number" inputmode="decimal" step="any" min="0" id="${px}sk-${k}-${i}" data-sk="${k}_${i}" value="${SS[k+'_'+i]||''}" placeholder="0" aria-label="${l} - ${pl}"></div>`).join('')}</div></div><small>${h}</small></div>`:`<label class="sf" data-g="${gr}"><span>${l}</span><input type="number" inputmode="decimal" step="any" min="0" data-sk="${k}" value="${SS[k]||''}" placeholder="0"><small>${h}</small></label>`;
   return `<div class="sm" role="group" aria-label="타격 유형"><button type="button" class="chip sm" data-smode="non" style="--c:#2f7fd1">비-초월 딜러</button><button type="button" class="chip sm" data-smode="trans" style="--c:#2f7fd1">초월 타격 딜러</button></div>
-<div class="sr"><label>속성<select id="${px}sel2">${FEL.filter(Boolean).map(e=>`<option>${e}</option>`).join('')}</select></label><label>공격 종류<select id="${px}styp">${SIMT.map(e=>`<option>${e}</option>`).join('')}</select></label></div>
-${SIMF.map(f).join('')}`;
+<div class="sr"><label${dualOn(SS)?' hidden':''}>속성<select id="${px}sel2">${FEL.filter(Boolean).map(e=>`<option>${e}</option>`).join('')}</select></label><label>공격 종류<select id="${px}styp">${SIMT.map(e=>`<option>${e}</option>`).join('')}</select></label></div>
+<div class="dl" id="${px}dl">${dualHtml(SS)}</div>
+${SIMF.map(r=>dualOn(SS)&&dxKeys(r[0],SS)?dxHtml(r[0],r[1],r[2],r[3],px,nk,SS):f(r)).join('')}`;
 }
 function simInit(){
   $('simin').innerHTML=simFormHtml('',false);
@@ -1980,17 +2051,22 @@ ${Object.keys(un).length?`<details class="sn"><summary>계산에 넣지 않은 �
 (()=>{const root=$('sim');
   root.addEventListener('keydown',e=>{if(e.target.type==='number'&&(e.key==='-'||e.key==='Subtract'))e.preventDefault();},true);
   root.addEventListener('input',e=>{const t=e.target;if(t.type==='number'&&t.value!==''&&+t.value<0)t.value='';},true);
-  root.addEventListener('input',e=>{const k=e.target.dataset.sk;if(!k)return;const v=parseFloat(e.target.value);SIM[k]=Number.isFinite(v)?v:0;const mm=k.match(/^(\w+)_[0-3]$/);if(mm&&MULTI.includes(mm[1])){SIM[mm[1]]=simSum(SIM,mm[1]);const tt=root.querySelector(`[data-tot="${mm[1]}"] b`);if(tt)tt.textContent=totTxt(SIM[mm[1]]);}lsSet(SIMK,SIM);simRender();});
+  root.addEventListener('input',e=>{if(dualInput(e,SIM,root,()=>{lsSet(SIMK,SIM);simRender();},false))return;const k=e.target.dataset.sk;if(!k)return;const v=parseFloat(e.target.value);SIM[k]=Number.isFinite(v)?v:0;const mm=k.match(/^(\w+)_[0-3]$/);if(mm&&MULTI.includes(mm[1])){SIM[mm[1]]=simSum(SIM,mm[1]);const tt=root.querySelector(`[data-tot="${mm[1]}"] b`);if(tt)tt.textContent=totTxt(SIM[mm[1]]);}lsSet(SIMK,SIM);simRender();});
   root.addEventListener('change',e=>{if(e.target.id==='sel2')SIM.el=e.target.value;else if(e.target.id==='styp')SIM.typ=e.target.value;else return;lsSet(SIMK,SIM);simRender();});
-  root.addEventListener('click',e=>{const b=e.target.closest('[data-smode]');if(!b)return;SIM.mode=b.dataset.smode;lsSet(SIMK,SIM);simRender();});
+  root.addEventListener('click',e=>{if(dualClick(e,SIM,()=>{lsSet(SIMK,SIM);simInit();simRender();}))return;const b=e.target.closest('[data-smode]');if(!b)return;SIM.mode=b.dataset.smode;lsSet(SIMK,SIM);if(dualOn(SIM))simInit();simRender();});
   simInit();})();
 
 // ---- 결과 저장 (텍스트 복사 / 이미지) ----
 const expTime=fp=>{const d=new Date(),z=n=>String(n).padStart(2,'0');
   return {stamp:`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`,fname:`${fp} ${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}.png`};};
 const expInputs=(S,get,parts,eqv)=>{const nt=S.mode==='non',nf=v=>(+v).toLocaleString('en-US',{maximumFractionDigits:3});
-  const inp=[['타격 유형',nt?'비-초월 딜러':'초월 타격 딜러'],['속성',S.el],['공격 종류',S.typ]];
+  const inp=[['타격 유형',nt?'비-초월 딜러':'초월 타격 딜러'],['속성',elTxt(S)],['공격 종류',S.typ]];
   SIMF.forEach(([k,l,h,gr])=>{if(gr&&gr!==S.mode)return;
+    if(dualOn(S)&&dxKeys(k,S)){S.els.forEach(([e,p])=>{const d=(S.dx&&S.dx[e])||{},lb=`${l} · ${e} ${p}%`;
+      if(k==='elem'){inp.push([lb,nf(d.elem||0)+'%']);return;}
+      const ps=parts(k).map(i=>[PARTL[i],+d[k+'_'+i]||0]).filter(x=>x[1]);let tot=ps.reduce((a,x)=>a+x[1],0);const ev=Math.round((((k==='gen'?eqv&&eqv.gen:eqv&&eqv.pelemBy&&eqv.pelemBy[e])||0))*1e6)/1e6;
+      if(ev){const at=ps.length&&ps[ps.length-1][0]==='영자 버프'?ps.length-1:ps.length;ps.splice(at,0,['장비',ev]);tot+=ev;}
+      inp.push([lb,totTxt(tot)+(ps.length?' ('+ps.map(x=>x[0]+' '+totTxt(x[1])).join(' + ')+')':'')]);});return;}
     if(MULTI.includes(k)){const ps=parts(k).map(i=>[PARTL[i],+S[k+'_'+i]||0]).filter(x=>x[1]);let tot=get(k)||0;
       const ev=Math.round(((eqv&&eqv[k])||0)*1e6)/1e6;  // 키보 시뮬레이터: 고정된 장비 효과를 '영자 버프' 앞에 따로 표기하고 합계에도 포함
       if(ev){const at=ps.length&&ps[ps.length-1][0]==='영자 버프'?ps.length-1:ps.length;ps.splice(at,0,['장비',ev]);tot+=ev;}
@@ -2122,7 +2198,8 @@ const kInTxt=n=>KIN[n]?`${KIN[n][0]} 각인 +${KIN[n][1]}`:'';
 const KK='azpro.kibo',KPK='azpro.kibop',KTK='azpro.kibopt',KM=new Map(D.map(x=>[x.n,x])),KPOOL=D.filter(x=>!x.boss);
 const KRL=['메인 딜러 장착','서브 1 장착','서브 2 장착'],KSC={m:'장착자',a:'아군',e:'적'};
 const KSTAT={bat:'공격력',elem:'속성 피해',gen:'피해 증가',cr:'치명타율',cd:'치명타 피해',tcr:'초월 치명타율',tx:'초월 강도',tgen:'초월 피해',atkf:'공격력(고정)',dred:'방어력 감소'};
-const KKEYS=['bat','elem','gen','cr','cd','tcr','tx','atkf','tgen','dred'];
+const TGEL=[...new Set(Object.values(KEFF).flat().filter(e=>e[3]==='tgen'&&e[2]).flatMap(e=>e[2]))].map(x=>'tg@'+x); // 타격 속성 조건이 붙은 초월 피해 (예: 빛 초월 피해): 속성별로 따로 계산
+const KKEYS=['bat','elem','gen','cr','cd','tcr','tx','atkf','tgen','dred',...TGEL];
 CNM.X='장비';cmpSel.X={};
 let kspOpen=false;
 const RINNL=['124','125','127','128'];
@@ -2148,14 +2225,18 @@ function kSave(){kInnClean();lsSet(KK,{A:KS.A,B:KS.B,X:nm(cmpSel.X),nm:KS.nm,ex:
 const kEq=()=>cmpSel.X;
 const kN=c=>KS.nm[c]||'키보 '+c+' 조합';
 const kName=no=>no?KM.get(no).name:'';
-function kBase(K){K=K||KSIM;const o=Object.assign({},K);MULTI.forEach(k=>{const ix=MULTI4.includes(k)?[0,1,3]:[1,3];o[k]=Math.round(ix.reduce((a,i)=>a+(+K[k+'_'+i]||0),0)*1e6)/1e6;});return o;}
-const kRel=nt=>nt?['bat','elem','gen','cr','cd','tx','atkf','dred']:['bat','elem','gen','tcr','tx','atkf','tgen','dred'];
-function kApplies(e,ri,S){const [sc,ac,de]=e;if(sc==='m'&&ri!==0)return false;if(ac&&!ac.includes(S.el))return false;if(de&&!de.includes(S.el))return false;return true;}
+function kBase(K){K=K||KSIM;const o=Object.assign({},K);o.nk=1;MULTI.forEach(k=>{const ix=MULTI4.includes(k)?[0,1,3]:[1,3];o[k]=Math.round(ix.reduce((a,i)=>a+(+K[k+'_'+i]||0),0)*1e6)/1e6;});return o;}
+const kRel=nt=>nt?['bat','elem','gen','cr','cd','tx','atkf','dred']:['bat','elem','gen','tcr','tx','atkf','tgen','dred',...TGEL];
+// 아군(캐릭터) 속성 조건(ac)은 고른 속성 중 하나라도 맞으면 적용, 타격 속성 조건(de)은 맞는 속성의 비율(kMul)만큼만 적용
+function kApplies(e,ri,S){const [sc,ac,de]=e;if(sc==='m'&&ri!==0)return false;const E=elWts(S).map(x=>x.e);if(ac&&!ac.some(x=>E.includes(x)))return false;if(de&&!de.some(x=>E.includes(x)))return false;return true;}
+// 효과가 더해질 항목: 일반은 [[항목,배수]], 타격 속성 조건이 붙은 초월 피해는 해당 속성 전용 항목(tg@속성)에 100% 더함
+const kTgt=(e,S)=>{const k=e[3]==='recv'?'elem':e[3];if(k==='tgen'&&e[2])return elWts(S).filter(x=>e[2].includes(x.e)).map(x=>['tg@'+x.e,1]);return [[k,kMul(e,S)]];};
+const kMul=(e,S)=>{const de=e[2];return de?elWts(S).reduce((a,x)=>a+(de.includes(x.e)?x.w:0),0):1;};
 function kAgg(combo,S){const X={};KKEYS.forEach(k=>X[k]=0);const used=[],rel=kRel(S.mode==='non'),seen=new Set(),sp=new Set();
   combo.forEach((no,ri)=>{if(!no||seen.has(no))return;seen.add(no);const mine=new Set();
     (KEFF[no]||[]).forEach((e,ei)=>{if(!kApplies(e,ri,S))return;const k=e[3]==='recv'?'elem':e[3],on=rel.includes(k),pn=KPN[no][ei];
       if(pn&&sp.has(pn)){used.push({no,ri,e,on,dup:pn});return;}
-      if(on){X[k]+=e[4];if(pn)mine.add(pn);}
+      if(on){kTgt(e,S).forEach(([kk,m])=>{X[kk]+=e[4]*m;});if(pn)mine.add(pn);}
       used.push({no,ri,e,on});});
     mine.forEach(n=>sp.add(n));});
   return {X,used};}
@@ -2171,7 +2252,7 @@ const kHas=c=>KS[c].some(Boolean),kBro=c=>KS.br[c]&&kHas(c);
 // 내보내기 입력값 표에 함께 적을 '고정 장비 효과' (%p). 공격력(고정·%)은 '장비 제외 공격력 합계' 행을 그대로 두기 때문에 포함하지 않는다
 const kEqv=(S,ct)=>{const t=ct.m,g=id=>(t.get(id)||0)/100,nt=S.mode==='non',tk=(S.typ==='일반 공격'||S.typ==='강공')?'일반 공격 및 강공 피해|%':'액티브 스킬 및 궁극 스킬 피해|%';
   return {bat:[...(ct.cond.get('공격력|%')||new Map()).values()].reduce((x,y)=>x+y,0)/100,gen:g('파티 전원이 입히는 피해|%')+g(tk)+(nt?0:g('초월 피해|%')),
-    pelem:g(simElName(S.el)+'|%')+g('모든 속성 피해|%'),tpf:g('초월 강도|flat'),cr:g('치명타율|%'),cd:g('치명타 피해|%'),tcr:g('초월 치명타율|%'),tx:g('초월 강도|%')};};
+    pelem:elWts(S).reduce((a,x)=>a+x.w*g(simElName(x.e)+'|%'),0)+g('모든 속성 피해|%'),pelemBy:Object.fromEntries(elWts(S).map(x=>[x.e,g(simElName(x.e)+'|%')+g('모든 속성 피해|%')])),tpf:g('초월 강도|flat'),cr:g('치명타율|%'),cd:g('치명타 피해|%'),tcr:g('초월 치명타율|%'),tx:g('초월 강도|%')};};
 function kCalc(combo,S,sel,ct,br,c){const g=kInn(c,()=>kAgg(combo,S));if(br&&combo.some(Boolean))g.X.brain=KBRAIN;return {r:simCalc(sel,S,g.X,ct),g};}
 const kAX=(c,S)=>{const X=kInn(c,()=>kAgg(KS[c],S)).X;if(kBro(c))X.brain=KBRAIN;return X;};
 // ---- 캐릭터 입력값 (키보 제외) ----
@@ -2181,9 +2262,9 @@ function kInit(){
 (()=>{const root=$('kin');
   root.addEventListener('keydown',e=>{if(e.target.type==='number'&&(e.key==='-'||e.key==='Subtract'))e.preventDefault();},true);
   root.addEventListener('input',e=>{const t=e.target;if(t.type==='number'&&t.value!==''&&+t.value<0)t.value='';},true);
-  root.addEventListener('input',e=>{const k=e.target.dataset.sk;if(!k)return;const v=parseFloat(e.target.value);KSIM[k]=Number.isFinite(v)?v:0;const mm=k.match(/^(\w+)_[0-3]$/);if(mm&&MULTI.includes(mm[1])){KSIM[mm[1]]=simSum(KSIM,mm[1]);const tt=root.querySelector(`[data-tot="${mm[1]}"] b`);if(tt)tt.textContent=totTxt(kBase()[mm[1]]);}lsSet(KSIMK,KSIM);kRender();});
+  root.addEventListener('input',e=>{if(dualInput(e,KSIM,root,()=>{lsSet(KSIMK,KSIM);kRender();},true))return;const k=e.target.dataset.sk;if(!k)return;const v=parseFloat(e.target.value);KSIM[k]=Number.isFinite(v)?v:0;const mm=k.match(/^(\w+)_[0-3]$/);if(mm&&MULTI.includes(mm[1])){KSIM[mm[1]]=simSum(KSIM,mm[1]);const tt=root.querySelector(`[data-tot="${mm[1]}"] b`);if(tt)tt.textContent=totTxt(kBase()[mm[1]]);}lsSet(KSIMK,KSIM);kRender();});
   root.addEventListener('change',e=>{if(e.target.id==='k_sel2')KSIM.el=e.target.value;else if(e.target.id==='k_styp')KSIM.typ=e.target.value;else return;lsSet(KSIMK,KSIM);kRender();});
-  root.addEventListener('click',e=>{const b=e.target.closest('[data-smode]');if(!b)return;KSIM.mode=b.dataset.smode;lsSet(KSIMK,KSIM);simSync();kRender();});
+  root.addEventListener('click',e=>{if(dualClick(e,KSIM,()=>{lsSet(KSIMK,KSIM);kInit();simSync();kRender();}))return;const b=e.target.closest('[data-smode]');if(!b)return;KSIM.mode=b.dataset.smode;lsSet(KSIMK,KSIM);if(dualOn(KSIM))kInit();simSync();kRender();});
 })();
 // ---- 장비 담기 ----
 function kEqRender(){
@@ -2259,14 +2340,14 @@ function kRender(){if($('v-kibo').hidden)return;simSync();kEqRender();kOutRender
 const kSig=()=>JSON.stringify([KSIM,nm(kEq()),KS.ex,KS.rinn,KS.rbr]);
 // ---- 최적 키보 조합 ----
 function kVecP(no,ri,S){const b=KKEYS.map(()=>0),p={},rel=kRel(S.mode==='non');
-  (KEFF[no]||[]).forEach((e,ei)=>{if(!kApplies(e,ri,S))return;const k=e[3]==='recv'?'elem':e[3];if(!rel.includes(k))return;const q=KKEYS.indexOf(k),pn=KPN[no][ei];
-    if(pn){(p[pn]=p[pn]||KKEYS.map(()=>0))[q]+=e[4];}else b[q]+=e[4];});
+  (KEFF[no]||[]).forEach((e,ei)=>{if(!kApplies(e,ri,S))return;const k=e[3]==='recv'?'elem':e[3];if(!rel.includes(k))return;const pn=KPN[no][ei];
+    kTgt(e,S).forEach(([kk,m])=>{const q=KKEYS.indexOf(kk);if(pn){(p[pn]=p[pn]||KKEYS.map(()=>0))[q]+=e[4]*m;}else b[q]+=e[4]*m;});});
   const r=v=>v.map(x=>Math.round(x*1e6)/1e6);Object.keys(p).forEach(n=>p[n]=r(p[n]));return {b:r(b),p};}
 async function kRecSearch(onProg){
   const rb=KS.rbr?KBRAIN:0,S=kBase(),sel=kEq(),t0=performance.now(),CT=cmpTotals(sel),sig0=kSig();let tl=t0;
   const cls=new Map(),chk=new Set(KS.rinn),old0=Object.assign({},INNSEL);
   // 선천인자를 여러 종류 가질 수 있는 키보: 체크한 인자별로 따로 계산해 최고점 조합을 찾는다 (비교 A·B의 선택과는 무관)
-  KPOOL.filter(k=>!KS.ex.includes(k.n)).sort((x,y)=>(y.a.includes(S.el)?1:0)-(x.a.includes(S.el)?1:0)||(kFinal(y.n)?1:0)-(kFinal(x.n)?1:0)).forEach(k=>{
+  KPOOL.filter(k=>!KS.ex.includes(k.n)).sort((x,y)=>(elWts(S).some(w=>y.a.includes(w.e))?1:0)-(elWts(S).some(w=>x.a.includes(w.e))?1:0)||(kFinal(y.n)?1:0)-(kFinal(x.n)?1:0)).forEach(k=>{
     const C0=INNC[k.n],fixed=C0&&old0[k.n],o0=C0&&!fixed?C0.filter(x=>chk.has(x)):[],opts=o0.length?o0:[fixed||''];
     opts.forEach(o=>{if(o0.length){INNSEL[k.n]=o;innBuild();}
       const a=kVecP(k.n,0,S),c=kVecP(k.n,1,S),key=JSON.stringify([a,c]);
@@ -2396,14 +2477,14 @@ $('kxd').addEventListener('click',e=>{
 });
 $('kxd').addEventListener('close',()=>{kRecRender();});
 // ---- 장비세팅 시뮬레이터에서 불러오기 ----
-const kSum=d=>`${d.mode==='trans'?'초월 타격':'비-초월'} · ${d.el} · ${d.typ}${d.atk?` · 공격력 ${(+d.atk).toLocaleString('ko-KR')}`:''}`;
+const kSum=d=>`${d.mode==='trans'?'초월 타격':'비-초월'} · ${elTxt(d)} · ${d.typ}${d.atk?` · 공격력 ${(+d.atk).toLocaleString('ko-KR')}`:''}`;
 function kLoadSim(d){const o=Object.assign({},SIMD);
   Object.keys(SIMD).forEach(k=>{const v=d[k];
     if(typeof SIMD[k]==='number'){if(Number.isFinite(+v))o[k]=Math.max(0,+v);}
     else if(k==='mode'){if(v==='non'||v==='trans')o[k]=v;}
     else if(k==='el'){if(FEL.includes(v))o[k]=v;}
     else if(k==='typ'){if(SIMT.includes(v))o[k]=v;}});
-  Object.keys(KSIM).forEach(k=>delete KSIM[k]);Object.assign(KSIM,simNorm(o));lsSet(KSIMK,KSIM);KREC=null;}
+  normDual(o,d);Object.keys(KSIM).forEach(k=>delete KSIM[k]);Object.assign(KSIM,simNorm(o));lsSet(KSIMK,KSIM);KREC=null;}
 function kPreRender(){
   const box=$('kpre');if(!box)return;const s=lsGet(SIMPK)||[];
   box.innerHTML=`<div class="prh"><b>장비세팅 시뮬레이터에서 불러오기</b></div>
