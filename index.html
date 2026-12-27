@@ -2525,7 +2525,8 @@ addEventListener('hashchange',route);route();render();
 <script>
 (function(){
 const $=id=>document.getElementById(id);
-const KEY='azpro.sched';
+// 저장 키를 새로 만든 이유: 예전 버전 화면이 다른 탭에 열려 있으면 그 탭이 초기화 규칙 차이 때문에 저장값을 계속 덮어써서 체크가 풀려 보임 → 새 키로 분리 (예전 키 값은 처음 한 번만 가져옴)
+const KEY='azpro.sched2',OLDKEY='azpro.sched';
 const TYPES=['별빛','이색','반짝','별빛반짝','이색반짝'];
 const REG=['새싹골짜기','플리스'];
 const WEEK=[
@@ -2557,9 +2558,9 @@ function nextReset(now,kind){
 }
 const fmt=c=>['일','월','화','수','목','금','토'][c.getDay()]+'요일 05:00';
 let S;
-function load(){try{S=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){S=null;}
+function load(){let mig=false;try{let r=localStorage.getItem(KEY);if(r===null){r=localStorage.getItem(OLDKEY);mig=r!==null;}S=JSON.parse(r||'null');}catch(e){S=null;}
   if(!S||typeof S!=='object')S={};
-  S.d=S.d||{id:'',c:{}};S.w=S.w||{id:'',k:{}};S.h=S.h||{id:'',k:{}};S.memo=typeof S.memo==='string'?S.memo:'';}
+  S.d=S.d||{id:'',c:{}};S.w=S.w||{id:'',k:{}};S.h=S.h||{id:'',k:{}};S.memo=typeof S.memo==='string'?S.memo:'';if(mig)save();}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function roll(){
   const now=new Date(),i=ids(now),hid=halfId(now);let ch=false;
