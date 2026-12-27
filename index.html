@@ -371,7 +371,7 @@ h1::before{content:"";display:inline-block;width:1.25em;height:1.25em;margin-rig
 <div class="pickbar" id="pickbar" role="group" aria-label="담기 모드"><span class="pl">장비 비교 담기 모드</span><div class="pcol"><button type="button" class="chip" data-m="A" aria-pressed="false">A에 담기</button><button type="button" class="clear rs" data-rs="A" title="A 리셋" aria-label="A 리셋">↺</button></div><div class="pcol"><button type="button" class="chip" data-m="B" aria-pressed="false">B에 담기</button><button type="button" class="clear rs" data-rs="B" title="B 리셋" aria-label="B 리셋">↺</button></div><div class="pcol"><button type="button" class="chip" data-m="P" aria-pressed="false">파밍플랜</button><button type="button" class="clear rs" data-rs="P" title="파밍플랜 비우기" aria-label="파밍플랜 비우기">↺</button></div><span class="ph2" id="pickst">버튼을 활성화하고 카드를 누르면 비교 A, B에 바로 입력됩니다</span></div>
 <div id="eout"></div>
 </main>
-<p class="upd">최종 업데이트: 2026년 12월 27일</p>
+<p class="upd">최종 업데이트: 2026년 12월 28일</p>
 <dialog id="kdd" aria-labelledby="kdt"></dialog>
 <dialog id="eqd" aria-labelledby="eqn"></dialog>
 <dialog id="kpd" aria-labelledby="kpt"><div class="swh"><h3 id="kpt"></h3><input type="search" id="kpq" placeholder="이름(초성 가능), 도감번호로 검색" aria-label="이름(초성 가능), 도감번호로 검색"><label class="kpo"><input type="checkbox" id="kpo"> 효과 있는 키보만</label><button type="button" class="clear" data-kpx>닫기</button></div><div id="kpl"></div></dialog>
@@ -2545,15 +2545,14 @@ function ids(now){
   const back=d=>{const x=new Date(b.getFullYear(),b.getMonth(),b.getDate()-d);return ds(x);};
   return {day:ds(b),wk:back((dow+6)%7),half:back(dow===0?3:dow>=4?dow-4:dow>=1?dow-1:0)};
 }
-function halfId(now){ // 가장 최근 목요일 05:00 기준 날짜
-  const b=new Date(now.getTime()-5*3600e3),back=(b.getDay()+3)%7;
-  return ds(new Date(b.getFullYear(),b.getMonth(),b.getDate()-back));
+function halfId(now){ // 월요일 05:00(주 시작)과 목요일 05:00마다 바뀌는 기간 ID (목요일 체크박스는 두 시점 모두에서 초기화)
+  return ids(now).half;
 }
 function nextReset(now,kind){
   const t=new Date(now.getFullYear(),now.getMonth(),now.getDate(),5,0,0);
   for(let i=0;i<9;i++){const c=new Date(t.getFullYear(),t.getMonth(),t.getDate()+i,5,0,0);
     if(c<=now)continue;const w=c.getDay();
-    if(kind==='day'||(kind==='wk'&&w===1)||(kind==='half'&&w===4))return c;}
+    if(kind==='day'||(kind==='wk'&&w===1)||(kind==='half'&&(w===1||w===4)))return c;}
   return t;
 }
 const fmt=c=>['일','월','화','수','목','금','토'][c.getDay()]+'요일 05:00';
