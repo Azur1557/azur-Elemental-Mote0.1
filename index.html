@@ -208,7 +208,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .pg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:1000px){.pg{grid-template-columns:1fr}}
 .pl2{border:1px solid var(--line);border-radius:10px;padding:8px 12px}.pl2 h4{margin:4px 0 6px;font-size:.95rem}.pl2 ul{list-style:none;margin:0;padding:0}.pl2 li{padding:5px 0;border-top:1px solid var(--line);font-size:.88rem}.pl2 li small{color:var(--sub)}.fwarn{color:#d9780f!important;font-weight:700;font-size:.95rem}.fwarn::before{content:"※ ";font-weight:700}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .fwarn{color:#f0a53a!important}}:root[data-theme="dark"] .fwarn{color:#f0a53a!important}
 .pl2 .pn{margin:2px 0 6px;font-size:.88rem}.pl2 .pu{color:#e0a43a;font-size:.84rem;margin:6px 0 0}
-.pd{margin-top:10px}.pd summary{cursor:pointer;color:var(--sub);font-size:.88rem}.pi{padding:6px 0;border-top:1px solid var(--line);font-size:.86rem}.pi>div{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:2px}
+.ps{position:relative;display:inline-block;cursor:help;border-bottom:1px dotted var(--sub);outline:none}.ps .pt{display:none;position:absolute;left:0;top:calc(100% + 6px);z-index:40;flex-direction:column;gap:4px;padding:6px;background:var(--panel);border:1px solid var(--cbd);border-radius:12px;box-shadow:var(--csh);white-space:nowrap;font-size:.84rem;color:var(--ink)}.ps:hover .pt,.ps:focus .pt{display:flex}.ps .pt .wi{border-radius:99px}.pd{margin-top:10px}.pd summary{cursor:pointer;color:var(--sub);font-size:.88rem}.pi{padding:6px 0;border-top:1px solid var(--line);font-size:.86rem}.pi>div{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:2px}
 .card.eq[data-wish]{border-color:#ff8a2a;box-shadow:0 0 0 2px #ff8a2a,var(--csh)}
 .card.eq[data-wish]::before{content:'';position:absolute;right:4px;bottom:50px;width:34px;height:34px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23ffe27a'/><stop offset='.55' stop-color='%23ffc431'/><stop offset='1' stop-color='%23f0a000'/></linearGradient></defs><path d='M32 4l8.2 17.6 19.2 2.2-14.3 13 4 19L32 46.2 15 55.8l4-19-14.3-13 19.2-2.2z' fill='white' stroke='white' stroke-width='8' stroke-linejoin='round'/><path d='M32 6.5l7.4 16 17.4 2-12.9 11.8 3.6 17.2L32 44.4 16.5 53.5l3.6-17.2L7.2 24.5l17.4-2z' fill='url(%23g)' stroke='%23f0a000' stroke-width='2' stroke-linejoin='round'/><path d='M32 10l5.6 12.2L22 30.4z' fill='white' opacity='.35'/></svg>") center/contain no-repeat;filter:drop-shadow(0 1px 3px rgba(0,0,0,.55));pointer-events:none;z-index:1}
 #toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#202838;color:#fff;border:1px solid #3a4560;padding:9px 16px;border-radius:99px;font-size:.88rem;z-index:80;transition:.2s}#toast.on{opacity:1;transform:translate(-50%,0)}
@@ -371,7 +371,7 @@ h1::before{content:"";display:inline-block;width:1.25em;height:1.25em;margin-rig
 <div class="pickbar" id="pickbar" role="group" aria-label="담기 모드"><span class="pl">장비 비교 담기 모드</span><div class="pcol"><button type="button" class="chip" data-m="A" aria-pressed="false">A에 담기</button><button type="button" class="clear rs" data-rs="A" title="A 리셋" aria-label="A 리셋">↺</button></div><div class="pcol"><button type="button" class="chip" data-m="B" aria-pressed="false">B에 담기</button><button type="button" class="clear rs" data-rs="B" title="B 리셋" aria-label="B 리셋">↺</button></div><div class="pcol"><button type="button" class="chip" data-m="P" aria-pressed="false">파밍플랜</button><button type="button" class="clear rs" data-rs="P" title="파밍플랜 비우기" aria-label="파밍플랜 비우기">↺</button></div><span class="ph2" id="pickst">버튼을 활성화하고 카드를 누르면 비교 A, B에 바로 입력됩니다</span></div>
 <div id="eout"></div>
 </main>
-<p class="upd">최종 업데이트: 2026년 12월 28일</p>
+<p class="upd">최종 업데이트: 2026년 12월 29일</p>
 <dialog id="kdd" aria-labelledby="kdt"></dialog>
 <dialog id="eqd" aria-labelledby="eqn"></dialog>
 <dialog id="kpd" aria-labelledby="kpt"><div class="swh"><h3 id="kpt"></h3><input type="search" id="kpq" placeholder="이름(초성 가능), 도감번호로 검색" aria-label="이름(초성 가능), 도감번호로 검색"><label class="kpo"><input type="checkbox" id="kpo"> 효과 있는 키보만</label><button type="button" class="clear" data-kpx>닫기</button></div><div id="kpl"></div></dialog>
@@ -1613,6 +1613,9 @@ const dSrc=p=>SRCI(p).dun.map(n=>({id:'D:'+n,label:n,ic:'e',tg:'던전'}));
 const cSrc=p=>SRCI(p).cri.map(([m,em])=>({id:'C:'+m,label:m,ic:em?'rk':'k',tg:em?'긴급미션':'위기토벌',em}));
 const nSrc=p=>cSrc(p).filter(x=>!x.em),eSrc=p=>cSrc(p).filter(x=>x.em);
 const slotSum=l=>{const c={};l.forEach(p=>{c[p.k]=(c[p.k]||0)+1;});return SK.filter(k=>c[k]).map(k=>SL[k]+(c[k]>1?` ×${c[k]}`:'')).join(', ');};
+// 부위 이름에 마우스를 올리면(또는 탭·키보드 포커스) 그 부위에 해당하는 장비 이름을 보여준다
+const slotHtml=l=>SK.filter(k=>l.some(p=>p.k===k)).map(k=>{const g=l.filter(p=>p.k===k);
+  return `<span class="ps" tabindex="0">${SL[k]}${g.length>1?` ×${g.length}`:''}<span class="pt" role="tooltip">${g.map(p=>`<span class="wi">${pic(p)}<b>${p.name}</b><small>${SL[p.k]}</small></span>`).join('')}</span></span>`;}).join(', ');
 const srcSpan=s=>`<span class="i"><i class="si ${s.ic}"></i><small class="tg">(${s.tg})</small> ${s.label}</span>`;
 function planCover(items,srcOf){
   const cand=new Map(),unreach=[];
@@ -1631,7 +1634,7 @@ function planRender(){
   const sm=document.querySelector('#plan>summary small');if(sm)sm.textContent=`목표 ${M.items.length}개 · 담기 모드의 "파밍플랜" 또는 상세창에서 추가`;
   if(!M.items.length){box.innerHTML='<p class="hint">장비 목록 위의 "파밍플랜" 버튼을 켜고 카드를 누르거나, 장비 상세창의 "파밍플랜 담기"를 누르면 여기에 모입니다. 담은 장비를 얻으려면 어디를 돌아야 하는지 최소 곳 수로 묶어 알려 드립니다.</p>';mark();return;}
   const sec=(t,ic,R,cost)=>{
-    const lines=R.best.map(x=>`<li>${srcSpan(x.s)} <small>→ ${slotSum(x.items)}</small></li>`).join('');
+    const lines=R.best.map(x=>`<li>${srcSpan(x.s)} <small>→ ${slotHtml(x.items)}</small></li>`).join('');
     return `<section class="pl2"><h4><i class="si ${ic}"></i>${t}${cost?` <small class="tg">(${cost})</small>`:''}</h4>${R.best.length?`<p class="pn">최소 <b>${R.best.length}곳</b>을 돌면 얻을 수 있는 장비 ${M.items.length-R.unreach.length}개를 모두 얻습니다.</p><ul>${lines}</ul>`:'<p class="df0">해당하는 장비가 없습니다.</p>'}</section>`;};
   box.innerHTML=`<div class="wl">${M.items.map(p=>`<span class="wi">${pic(p)}<b>${p.name}</b><small>${SL[p.k]}</small><button type="button" data-wx="${p.i}" aria-label="${p.name} 빼기">×</button></span>`).join('')}</div><div class="wlb"><button type="button" class="clear" data-wx="all">전체 비우기</button><button type="button" class="clear" data-wx="copy">플랜 복사</button></div>
 <div class="pg">${sec('던전','e',M.D,'원초의 정수 40')}${sec('위기토벌','k',M.N)}${sec('긴급미션','rk',M.X)}</div>
