@@ -280,7 +280,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 #sab a,#sab a:visited{color:#d9780f;font-weight:700;text-underline-offset:3px}#sab a:hover{text-decoration-thickness:2px}#sab a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #sab a,:root:not([data-theme="light"]) #sab a:visited{color:#f0a53a}}:root[data-theme="dark"] #sab a,:root[data-theme="dark"] #sab a:visited{color:#f0a53a}#sab .sabr{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;margin:3px 0}
 h1::before{content:"";display:inline-block;width:1.25em;height:1.25em;margin-right:.4em;vertical-align:-.22em;background:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2264%22%20height=%2264%22%20viewBox=%220%200%2064%2064%22%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2214%22%20fill=%22%23f08a1c%22/%3E%3Cpolygon%20points=%2232%2C10%2051%2C21%2051%2C43%2032%2C54%2013%2C43%2013%2C21%22%20fill=%22none%22%20stroke=%22%23fff%22%20stroke-width=%225%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22M13%2021%20L32%2032%20L51%2021%20M32%2032%20V54%22%20fill=%22none%22%20stroke=%22%23fff%22%20stroke-width=%223.2%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3C/svg%3E") center/contain no-repeat}
 
-#kpl,#kxl{display:grid;gap:6px;padding:8px 12px 14px}.kxc{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.kxc .clear{padding:3px 10px;font-size:.82rem}.kpo{font-size:.82rem;color:var(--sub);display:flex;gap:4px;align-items:center;white-space:nowrap}.swh input[type=checkbox]{flex:none;min-width:0;width:16px;height:16px;padding:0;margin:0;border:0;background:none;accent-color:var(--acc)}
+#kpl,#kxl{display:grid;gap:6px;padding:8px 12px 14px}.kxin{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:-2px 0 2px 12px;padding-left:10px;border-left:3px solid var(--acc)}.kxw{position:relative;display:inline-block}.kxtt{display:none;position:absolute;left:0;bottom:calc(100% + 6px);z-index:30;width:max-content;max-width:min(300px,70vw);padding:8px 10px;border:1px solid var(--acc);border-radius:8px;background:var(--bg);color:var(--ink);font-size:.8rem;line-height:1.45;box-shadow:0 4px 14px rgba(0,0,0,.35);pointer-events:none;text-align:left}.kxtt b{display:block;margin-bottom:2px;color:var(--acc)}.kxw:hover .kxtt,.kxw:focus-within .kxtt{display:block}.kxin small{color:var(--sub);font-size:.78rem}.kxin .clear{padding:3px 10px;font-size:.82rem}.kxin .clear.on{border-color:var(--acc);background:var(--hit);font-weight:700}.kxc{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.kxc .clear{padding:3px 10px;font-size:.82rem}.kpo{font-size:.82rem;color:var(--sub);display:flex;gap:4px;align-items:center;white-space:nowrap}.swh input[type=checkbox]{flex:none;min-width:0;width:16px;height:16px;padding:0;margin:0;border:0;background:none;accent-color:var(--acc)}
 .khat{background-image:repeating-linear-gradient(135deg,rgba(214,58,58,.55) 0 2px,transparent 2px 8px)}.khat s{color:var(--sub);text-decoration-color:#d63a3a}
 .kleg{display:inline-block;width:18px;height:12px;vertical-align:-1px;border:1px solid #d63a3a;border-radius:3px}
 .kimg{width:32px;height:32px;object-fit:contain;flex:none}.kimg.none{display:inline-block}
@@ -375,7 +375,7 @@ h1::before{content:"";display:inline-block;width:1.25em;height:1.25em;margin-rig
 <dialog id="kdd" aria-labelledby="kdt"></dialog>
 <dialog id="eqd" aria-labelledby="eqn"></dialog>
 <dialog id="kpd" aria-labelledby="kpt"><div class="swh"><h3 id="kpt"></h3><input type="search" id="kpq" placeholder="이름(초성 가능), 도감번호로 검색" aria-label="이름(초성 가능), 도감번호로 검색"><label class="kpo"><input type="checkbox" id="kpo"> 효과 있는 키보만</label><button type="button" class="clear" data-kpx>닫기</button></div><div id="kpl"></div></dialog>
-<dialog id="kxd" aria-labelledby="kxt"><div class="swh"><h3 id="kxt">탐색에서 제외할 키보 선택</h3><input type="search" id="kxq" placeholder="이름(초성 가능), 도감번호로 검색" aria-label="이름(초성 가능), 도감번호로 검색"><label class="kpo"><input type="checkbox" id="kxo"> 제외한 키보만</label><button type="button" class="clear" data-kxall>전체 해제</button><button type="button" class="clear" data-kxx>닫기</button></div><div id="kxl"></div></dialog>
+<dialog id="kxd" aria-labelledby="kxt"><div class="swh"><h3 id="kxt">탐색에서 제외할 키보 선택</h3><input type="search" id="kxq" placeholder="이름(초성 가능), 도감번호로 검색" aria-label="이름(초성 가능), 도감번호로 검색"><label class="kpo"><input type="checkbox" id="kxo"> <span id="kxot">제외한 키보만</span></label><button type="button" class="clear" data-kxall>전체 해제</button><button type="button" class="clear" data-kxx>닫기</button></div><div id="kxl"></div></dialog>
 <dialog id="swd" aria-labelledby="swt"><div class="swh"><h3 id="swt"></h3><input type="search" id="swq" placeholder="이름·세트 검색 (초성 가능)" aria-label="이름 또는 세트 검색, 초성 가능"><button type="button" class="clear" data-swx>닫기</button></div><div id="swl"></div></dialog>
 
 <script>
@@ -2216,19 +2216,21 @@ function kInn(c,fn){const cur=Object.assign({},INNSEL),sel=(c&&KSI[c])||{};if(!O
   Object.keys(INNSEL).forEach(k=>delete INNSEL[k]);Object.assign(INNSEL,sel);innBuild();
   try{return fn();}finally{Object.keys(INNSEL).forEach(k=>delete INNSEL[k]);Object.assign(INNSEL,cur);innBuild();}}
 const kInnClean=()=>['A','B'].forEach(c=>Object.keys(KSI[c]).forEach(n=>{if(!KS[c].includes(n))delete KSI[c][n];}));
-let KS={A:['','',''],B:['','',''],nm:{A:'',B:''},ex:[],br:{A:false,B:false},rbr:false,rinn:RINNL.slice()},KREC=null,kRen='',kpRen=-1,kpTOpen=false;
+let KS={A:['','',''],B:['','',''],nm:{A:'',B:''},ex:[],fx:[],fxi:{},br:{A:false,B:false},rbr:false,rinn:RINNL.slice()},KREC=null,kRen='',kpRen=-1,kpTOpen=false;
 const kOk=a=>[0,1,2].map(i=>Array.isArray(a)&&KM.has(a[i])&&!KM.get(a[i]).boss?a[i]:'');
 (()=>{const z=lsGet(KK);if(!z||typeof z!=='object')return;
   if(z.br&&typeof z.br==='object')['A','B'].forEach(c=>{KS.br[c]=z.br[c]===true;});
   ['A','B'].forEach(c=>{KS[c]=kOk(z[c]);if(z.nm&&typeof z.nm[c]==='string')KS.nm[c]=z.nm[c].slice(0,20);});
   KS.ex=(Array.isArray(z.ex)?z.ex:[]).filter(n=>KM.has(n)&&!KM.get(n).boss);
+  KS.fx=[];(Array.isArray(z.fx)?z.fx:[]).forEach(n=>{if(KS.fx.length<3&&KM.has(n)&&!KM.get(n).boss&&!KS.ex.includes(n)&&!KS.fx.some(x=>kLine(x)===kLine(n)))KS.fx.push(n);});
+  KS.fxi={};const zi=z.fxi&&typeof z.fxi==='object'?z.fxi:{};KS.fx.forEach(n=>{if(INNC[n]&&INNC[n].includes(zi[n]))KS.fxi[n]=zi[n];});
   KS.rbr=z.rbr===true;
   if(Array.isArray(z.rinn))KS.rinn=RINNL.filter(x=>z.rinn.includes(x));
   if(z.inn&&typeof z.inn==='object'){const ok=(c,n,v)=>{if(KS[c].includes(n)&&INNC[n]&&INNC[n].includes(v))KSI[c][n]=v;};
     if(z.inn.A&&typeof z.inn.A==='object'||z.inn.B&&typeof z.inn.B==='object')['A','B'].forEach(c=>Object.keys(z.inn[c]||{}).forEach(n=>ok(c,n,z.inn[c][n])));
     else ['A','B'].forEach(c=>Object.keys(z.inn).forEach(n=>ok(c,n,z.inn[n])));}
   (z.X||[]).forEach(n=>{const p=byName(n);if(p)cmpSel.X[p.k]=p;});})();
-function kSave(){kInnClean();lsSet(KK,{A:KS.A,B:KS.B,X:nm(cmpSel.X),nm:KS.nm,ex:KS.ex,br:KS.br,inn:KSI,rinn:KS.rinn,rbr:KS.rbr});}
+function kSave(){kInnClean();lsSet(KK,{A:KS.A,B:KS.B,X:nm(cmpSel.X),nm:KS.nm,ex:KS.ex,fx:KS.fx,fxi:KS.fxi,br:KS.br,inn:KSI,rinn:KS.rinn,rbr:KS.rbr});}
 const kEq=()=>cmpSel.X;
 const kN=c=>KS.nm[c]||'키보 '+c+' 조합';
 const kName=no=>no?KM.get(no).name:'';
@@ -2344,7 +2346,9 @@ function kCmbRender(){
 }
 function kcnDone(inp,ok){const c=inp.dataset.kcnin;if(kRen!==c)return;kRen='';if(ok){const v=inp.value.trim().slice(0,20);KS.nm[c]=(!v||v==='키보 '+c+' 조합')?'':v;kSave();}kRender();}
 function kRender(){if($('v-kibo').hidden)return;simSync();kEqRender();kOutRender();kCmbRender();kRecRender();}
-const kSig=()=>JSON.stringify([KSIM,nm(kEq()),KS.ex,KS.rinn,KS.rbr]);
+// 고정 키보의 선천인자: 선천인자를 여러 종류 가질 수 있고 그중 계산에 쓰는 인자가 있는 키보는 사용자가 직접 골라야 한다 (자동 탐색하지 않음)
+const kxNeed=n=>!!(INNC[n]&&INNC[n].some(x=>RINNL.includes(x))),fxReady=()=>KS.fx.every(n=>!kxNeed(n)||KS.fxi[n]),fxDrop=n=>{KS.fx=KS.fx.filter(x=>x!==n);delete KS.fxi[n];};
+const kSig=()=>JSON.stringify([KSIM,nm(kEq()),KS.ex,KS.fx,KS.fxi,KS.rinn,KS.rbr]);
 // ---- 최적 키보 조합 ----
 function kVecP(no,ri,S){const b=KKEYS.map(()=>0),p={},rel=kRel(S.mode==='non');
   (KEFF[no]||[]).forEach((e,ei)=>{if(!kApplies(e,ri,S))return;const k=e[3]==='recv'?'elem':e[3];if(!rel.includes(k))return;const pn=KPN[no][ei];
@@ -2355,12 +2359,15 @@ async function kRecSearch(onProg){
   const cls=new Map(),chk=new Set(KS.rinn),old0=Object.assign({},INNSEL);
   // 선천인자를 여러 종류 가질 수 있는 키보: 체크한 인자별로 따로 계산해 최고점 조합을 찾는다 (비교 A·B의 선택과는 무관)
   KPOOL.filter(k=>!KS.ex.includes(k.n)).sort((x,y)=>(elSel(S).some(e=>y.a.includes(e))?1:0)-(elSel(S).some(e=>x.a.includes(e))?1:0)||(kFinal(y.n)?1:0)-(kFinal(x.n)?1:0)).forEach(k=>{
-    const C0=INNC[k.n],fixed=C0&&old0[k.n],o0=C0&&!fixed?C0.filter(x=>chk.has(x)):[],opts=o0.length?o0:[fixed||''];
+    const C0=INNC[k.n],isFx=!!C0&&KS.fx.includes(k.n)&&kxNeed(k.n),fixed=C0&&!isFx&&old0[k.n],o0=isFx?(RINNL.includes(KS.fxi[k.n])?[KS.fxi[k.n]]:[]):(C0&&!fixed?C0.filter(x=>chk.has(x)):[]),opts=o0.length?o0:[fixed||''];
     opts.forEach(o=>{if(o0.length){INNSEL[k.n]=o;innBuild();}
       const a=kVecP(k.n,0,S),c=kVecP(k.n,1,S),key=JSON.stringify([a,c]);
       if(!cls.has(key))cls.set(key,{a,c,m:[],v:[]});const cc=cls.get(key);if(!cc.m.includes(k.n)){cc.m.push(k.n);cc.v.push(o0.length||fixed?o:'');}});
     if(o0.length){delete INNSEL[k.n];innBuild();}});
   const C=[...cls.values()],n=C.length,all=[],X={brain:rb},nk=KKEYS.length;
+  // 고정 키보: 고정한 키보가 들어 있는 효과 묶음이 (메인·서브1·서브2) 중 서로 다른 자리에 하나씩 들어가는 조합만 계산한다
+  const FX=KS.fx.slice(),Fc=FX.map(f=>{const st=new Set();C.forEach((c,ci)=>{if(c.m.includes(f))st.add(ci);});return st;});
+  const fxOk=(i,j,k)=>{if(!FX.length)return true;const sl=[i,j,k],rec=(fi,used)=>{if(fi===FX.length)return true;for(let q=0;q<3;q++)if(!(used&(1<<q))&&Fc[fi].has(sl[q])&&rec(fi+1,used|(1<<q)))return true;return false;};return rec(0,0);};
   C.forEach(c=>{c.L=new Set(c.m.map(kLine));});
   const un=(...s)=>{const z=new Set();s.forEach(x=>x.forEach(v=>z.add(v)));return z.size;};
   const u2=[];for(let i=0;i<n;i++){u2.push([]);for(let j=0;j<n;j++)u2[i].push(un(C[i].L,C[j].L));}
@@ -2369,6 +2376,7 @@ async function kRecSearch(onProg){
     if(u2[i][j]<2)continue;for(let k=0;k<n;k++){
     if(u2[i][k]<2||u2[j][k]<2)continue;
     if(C[i].L.size<3&&C[j].L.size<3&&C[k].L.size<3&&un(C[i].L,C[j].L,C[k].L)<3)continue;
+    if(!fxOk(i,j,k))continue;
     for(let q=0;q<nk;q++)X[KKEYS[q]]=0;
     const sp=new Set();
     [C[i].a,C[j].c,C[k].c].forEach(r=>{for(let q=0;q<nk;q++)X[KKEYS[q]]+=r.b[q];const mine=[];
@@ -2379,16 +2387,16 @@ async function kRecSearch(onProg){
   all.sort((a,b)=>b[0]-a[0]);
   const groups=[],seenK=new Set();let last=-1;
   // 같은 키보 조합이 선천인자만 달라서 여러 번 나오지 않게, 점수가 가장 높은 선천인자 쪽만 남긴다
-  for(const a of all){const r=kPickC(C,{i:a[1],j:a[2],k:a[3]}),key=r[0]+'|'+[r[1],r[2]].sort().join();if(seenK.has(key))continue;
+  for(const a of all){const r=kPickC(C,{i:a[1],j:a[2],k:a[3]},FX);if(!r)continue;const key=r[0]+'|'+[r[1],r[2]].sort().join();if(seenK.has(key))continue;
     if(last>=0&&Math.abs(a[0]-last)<=last*1e-12)continue;seenK.add(key);last=a[0];groups.push({idx:a[0],i:a[1],j:a[2],k:a[3]});if(groups.length>=5)break;}
   const base=simCalc(sel,S,{},CT).idx;
   if(onProg)onProg(1);
-  return {sig:sig0,rbr:!!rb,groups,C,total:all.length,ms:performance.now()-t0,base,classes:n};}
-function kPick(g){return kPickC(KREC.C,g);}
-function kPickC(CC,g){const cs=[g.i,g.j,g.k].map(ci=>{const seen=new Set(),c=CC[ci];return c.m.map((x,ix)=>({no:x,id:(c.v&&c.v[ix])||''})).filter(o=>{const l=kLine(o.no);if(seen.has(l))return false;seen.add(l);return true;});});
+  return {sig:sig0,rbr:!!rb,fx:FX,groups,C,total:all.length,ms:performance.now()-t0,base,classes:n};}
+function kPick(g){return kPickC(KREC.C,g,KREC.fx);}
+function kPickC(CC,g,fx){fx=fx||[];const cs=[g.i,g.j,g.k].map(ci=>{const seen=new Set(),c=CC[ci];return c.m.map((x,ix)=>({no:x,id:(c.v&&c.v[ix])||''})).sort((p,q)=>(fx.includes(q.no)?1:0)-(fx.includes(p.no)?1:0)).filter(o=>{const l=kLine(o.no);if(seen.has(l))return false;seen.add(l);return true;});});
   const fin=(x,y,z)=>{const r=[x.no,y.no,z.no];r.inn=[x.id,y.id,z.id];return r;};
-  for(const a of cs[0])for(const b of cs[1]){if(kLine(a.no)===kLine(b.no))continue;for(const c of cs[2]){if(kLine(c.no)!==kLine(a.no)&&kLine(c.no)!==kLine(b.no))return fin(a,b,c);}}
-  return fin(cs[0][0],cs[1][0],cs[2][0]);}
+  for(const a of cs[0])for(const b of cs[1]){if(kLine(a.no)===kLine(b.no))continue;for(const c of cs[2]){if(kLine(c.no)!==kLine(a.no)&&kLine(c.no)!==kLine(b.no)&&fx.every(f=>a.no===f||b.no===f||c.no===f))return fin(a,b,c);}}
+  return fx.length?null:fin(cs[0][0],cs[1][0],cs[2][0]);}
 // 추천 결과의 선천인자(pk.inn)를 임시로 적용해 계산한다
 function kWith(pk,fn){const ids=pk.inn;if(!ids||!pk.some((n,i)=>INNC[n]&&ids[i]&&INNSEL[n]!==ids[i]))return fn();
   const old=pk.map(n=>INNSEL[n]);pk.forEach((n,i)=>{if(INNC[n]&&ids[i])INNSEL[n]=ids[i];});innBuild();
@@ -2398,11 +2406,11 @@ let kBusy=false,kPg=0;
 function kPgSet(){const v=Math.round(kPg*100),f=$('kpgf'),t=$('kpgt'),b=$('kpgb');if(f)f.style.width=v+'%';if(t)t.textContent=v+'%';if(b)b.setAttribute('aria-valuenow',v);}
 function kRecRender(){
   const box=$('krec');if(!box)return;
-  let h=`<h2>최적 키보 조합 추천</h2><p class="hint">위 장비·캐릭터 입력값(키보 버프 칸 제외)으로 키보 전체(${KPOOL.length}종)에서 <b>상대 딜 지수가 가장 높은 3마리 조합</b>을 찾습니다. 조건부 효과는 모두 풀스택 기준이고, 효과가 같은 키보는 하나로 묶어 계산하며, 같은 키보를 여러 슬롯에 장착하는 조합과, 같은 개체(진화 계열)의 키보를 함께 넣는 조합은 제외합니다.</p>
+  let h=`<h2>최적 키보 조합 추천</h2><p class="hint">위 장비·캐릭터 입력값(키보 버프 칸 제외)으로 키보 전체(${KPOOL.length}종)에서 <b>상대 딜 지수가 가장 높은 3마리 조합</b>을 찾습니다. 조건부 효과는 모두 풀스택 기준이고, 효과가 같은 키보는 하나로 묶어 계산하며, 같은 키보를 여러 슬롯에 장착하는 조합과, 같은 개체(진화 계열)의 키보를 함께 넣는 조합은 제외합니다. "탐색에서 고정할 키보"로 정한 키보는 모든 추천 조합에 반드시 들어가며, 자리는 점수가 가장 높은 쪽으로 자동 배치되고, 선천인자를 여러 종류 가질 수 있는 키보는 팝업에서 인자를 직접 골라야 합니다.</p>
 <fieldset class="kinx"${kBusy?' disabled':''}><legend>탐색할 선천인자</legend><div class="kinxr">${RINNL.map(id=>`<label title="${escH(INNF[id][2])}"><input type="checkbox" data-krinn="${id}"${KS.rinn.includes(id)?' checked':''}>${escH(INNF[id][0])}</label>`).join('')}</div><p class="hint">선천인자를 여러 종류 가질 수 있는 키보는 체크한 인자 중 점수가 가장 높은 것으로 계산합니다. 체크하지 않은 인자는 쓰지 않습니다. 비교 A·B에서 고른 인자와는 별개로 계산합니다. 체크가 많을수록 탐색 시간이 길어집니다.</p></fieldset>
-<div class="rbar"><button type="button" class="clear" data-krec="run"${KSIM.atk>0&&!kBusy?'':' disabled'}>${kBusy?'찾는 중…':'최적 조합 찾기'}</button><button type="button" class="clear kbr${KS.rbr?' on':''}" data-krbr="1" aria-pressed="${KS.rbr}"${kBusy?' disabled':''} title="켜면 추천되는 키보 조합에 속성 피해 +${KBRAIN}%(합연산)를 포함해 찾습니다. 키보 없음 기준에는 적용하지 않습니다">${KBRN}</button><button type="button" class="clear" data-kxopen="1"${kBusy?' disabled':''}>탐색에서 제외할 키보${KS.ex.length?` (${KS.ex.length})`:''}</button>${KSIM.atk>0?'':'<span class="hint fwarn">기준 공격력을 먼저 입력하세요</span>'}</div>${kBusy?`<div class="kpg"><div class="kpb" id="kpgb" role="progressbar" aria-label="조합 탐색 진행도" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(kPg*100)}"><i id="kpgf" style="width:${Math.round(kPg*100)}%"></i></div><span class="kpt" id="kpgt" aria-live="off">${Math.round(kPg*100)}%</span></div><p class="hint">탐색 중에는 입력칸·장비·제외 키보가 잠깁니다.</p>`:''}${KS.ex.length?`<div class="kxc"><small class="hint">제외:</small>${KS.ex.map(n=>`<button type="button" class="clear" data-kxdel="${n}"${kBusy?' disabled':''} aria-label="${escH(kName(n))} 제외 해제" title="눌러서 제외 해제">${escH(kName(n))} ×</button>`).join('')}</div>`:''}`;
+<div class="rbar"><button type="button" class="clear" data-krec="run"${KSIM.atk>0&&!kBusy&&fxReady()?'':' disabled'}>${kBusy?'찾는 중…':'최적 조합 찾기'}</button><button type="button" class="clear kbr${KS.rbr?' on':''}" data-krbr="1" aria-pressed="${KS.rbr}"${kBusy?' disabled':''} title="켜면 추천되는 키보 조합에 속성 피해 +${KBRAIN}%(합연산)를 포함해 찾습니다. 키보 없음 기준에는 적용하지 않습니다">${KBRN}</button><button type="button" class="clear" data-kxopen="ex"${kBusy?' disabled':''}>탐색에서 제외할 키보${KS.ex.length?` (${KS.ex.length})`:''}</button><button type="button" class="clear" data-kxopen="fx"${kBusy?' disabled':''} title="고정한 키보는 추천 조합에 반드시 포함되고, 자리(메인·서브)는 점수가 가장 높은 쪽으로 자동 배치됩니다">탐색에서 고정할 키보${KS.fx.length?` (${KS.fx.length})`:''}</button>${KSIM.atk>0?'':'<span class="hint fwarn">기준 공격력을 먼저 입력하세요</span>'}${fxReady()?'':'<span class="hint fwarn">고정한 키보의 선천인자를 선택하세요 ("탐색에서 고정할 키보" 팝업)</span>'}</div>${kBusy?`<div class="kpg"><div class="kpb" id="kpgb" role="progressbar" aria-label="조합 탐색 진행도" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(kPg*100)}"><i id="kpgf" style="width:${Math.round(kPg*100)}%"></i></div><span class="kpt" id="kpgt" aria-live="off">${Math.round(kPg*100)}%</span></div><p class="hint">탐색 중에는 입력칸·장비·제외 키보가 잠깁니다.</p>`:''}${KS.ex.length?`<div class="kxc"><small class="hint">제외:</small>${KS.ex.map(n=>`<button type="button" class="clear" data-kxdel="${n}"${kBusy?' disabled':''} aria-label="${escH(kName(n))} 제외 해제" title="눌러서 제외 해제">${escH(kName(n))} ×</button>`).join('')}</div>`:''}${KS.fx.length?`<div class="kxc"><small class="hint">고정:</small>${KS.fx.map(n=>`<button type="button" class="clear" data-kxfdel="${n}"${kBusy?' disabled':''} aria-label="${escH(kName(n))} 고정 해제" title="눌러서 고정 해제">${escH(kName(n))}${KS.fxi[n]&&INNF[KS.fxi[n]]?` · ${escH(INNF[KS.fxi[n]][0])}`:kxNeed(n)?' · 인자 미선택':''} ×</button>`).join('')}</div>`:''}`;
   if(KREC){
-    if(!KREC.groups.length)h+='<p class="hint fwarn">조건에 맞는 조합이 없습니다. 제외한 키보를 줄여 보세요.</p>';
+    if(!KREC.groups.length)h+='<p class="hint fwarn">조건에 맞는 조합이 없습니다. 제외한 키보나 고정한 키보를 줄여 보세요.</p>';
     if(KREC.sig!==kSig())h+='<p class="hint fwarn">입력값·장비가 바뀌어 이전 결과입니다. 다시 찾아 주세요.</p>';
     const S=kBase(),A=KS.A.some(Boolean)?simCalc(kEq(),S,kAX('A',S)).idx:0,top=KREC.groups[0]?KREC.groups[0].idx:0;
     h+=KREC.groups.map((g,gi)=>{const pk=kPick(g),ag=kWith(pk,()=>kAgg(pk,S)),ex=pk.map((no,ri)=>{const ci=[g.i,g.j,g.k][ri],m=KREC.C[ci].m,alt=m.filter(x=>x!==no).slice(0,3).map(kName);
@@ -2446,11 +2454,12 @@ $('v-kibo').addEventListener('click',e=>{
   const xe=e.target.closest('[data-kxe]');if(xe){delete cmpSel.X[xe.dataset.kxe];cmpRender();return;}
   const el=e.target.closest('[data-keload]');if(el){const c=el.dataset.keload;if(!Object.keys(cmpSel[c]).length){toast(`장비 비교의 ${cnL(c)}이 비어 있습니다`);return;}cmpSel.X={...cmpSel[c]};cmpRender();toast(`장비 비교의 ${cnL(c)}을 불러왔습니다`);return;}
   if(e.target.closest('[data-keclr]')){if(!Object.keys(cmpSel.X).length)return;cmpSel.X={};cmpRender();return;}
-  const xo=e.target.closest('[data-kxopen]');if(xo){kxOpen();return;}
+  const xo=e.target.closest('[data-kxopen]');if(xo){kxOpen(xo.dataset.kxopen);return;}
+  const xf=e.target.closest('[data-kxfdel]');if(xf){fxDrop(xf.dataset.kxfdel);kSave();kRecRender();return;}
   const xd=e.target.closest('[data-kxdel]');if(xd){KS.ex=KS.ex.filter(n=>n!==xd.dataset.kxdel);kSave();kRecRender();return;}
   const rc=e.target.closest('[data-krec]');
   if(rc){
-    if(rc.dataset.krec==='run'){if(kBusy||!(KSIM.atk>0))return;kBusy=true;kPg=0;lockEls(['kin','kpre','keq'],true);kRecRender();
+    if(rc.dataset.krec==='run'){if(kBusy||!(KSIM.atk>0)||!fxReady())return;kBusy=true;kPg=0;lockEls(['kin','kpre','keq'],true);kRecRender();
       setTimeout(async()=>{try{KREC=await kRecSearch(f=>{kPg=f;kPgSet();});}catch(err){console.error(err);toast('계산 중 오류가 발생했습니다');}kBusy=false;lockEls(['kin','kpre','keq'],false);kRecRender();},30);}
     else if(rc.dataset.krec==='put'){const g=KREC&&KREC.groups[+rc.dataset.g];if(!g)return;const c=rc.dataset.to==='A'?'A':'B';const top0=$('krec').getBoundingClientRect().top;const pk=kPick(g);KS[c]=pk.slice();KS.br[c]=!!KREC.rbr;KSI[c]={};const si=[];pk.forEach((n,i)=>{if(INNC[n]&&pk.inn[i]){KSI[c][n]=pk.inn[i];si.push(kName(n)+'='+INNF[pk.inn[i]][0]);}});kSave();kRender();const d=$('krec').getBoundingClientRect().top-top0;if(d)scrollBy(0,d);toast(`${kN(c)}에 담았습니다`+(KREC.rbr?` (${KBRN} 켬)`:'')+(si.length?` (선천인자: ${si.join(', ')})`:''));}
   }
@@ -2469,18 +2478,30 @@ $('kcmb').addEventListener('focusout',e=>{const i=e.target.closest&&e.target.clo
 // ---- 탐색 제외 키보 팝업 ----
 function kxRender(){
   const qq=$('kxq').value.trim(),only=$('kxo').checked;
-  let l=KPOOL;if(qq)l=l.filter(k=>nameMatch(k.name,qq)||numMatch(k.n,qq));if(only)l=l.filter(k=>KS.ex.includes(k.n));
-  $('kxl').innerHTML=l.length?l.map(k=>{const on=KS.ex.includes(k.n),ef=KEFF[k.n]||[];
-    return `<button type="button" class="swi${on?' on':''}" data-kxp="${k.n}" aria-pressed="${on}">${kPic(k.n)}<span class="swn"><b>${escH(k.name)}</b><small>No.${k.n} · ${k.a.map(t=>P[t][0]).join('')}</small><small>${escH([...ef.map(kEffLabel),kInTxt(k.n)].filter(Boolean).join(' · ')||'능력치 효과 없음')}</small></span>${on?'<em>제외됨</em>':''}</button>`;}).join(''):'<p class="df0" style="padding:8px 4px">검색 결과가 없습니다.</p>';
-  $('kxt').textContent=`탐색에서 제외할 키보 선택${KS.ex.length?` · ${KS.ex.length}종 제외`:''}`;
+  const LS=kxM==='fx'?KS.fx:KS.ex,mk=kxM==='fx'?'고정됨':'제외됨';
+  let l=KPOOL;if(qq)l=l.filter(k=>nameMatch(k.name,qq)||numMatch(k.n,qq));if(only)l=l.filter(k=>LS.includes(k.n));
+  $('kxl').innerHTML=l.length?l.map(k=>{const on=LS.includes(k.n),ef=KEFF[k.n]||[];
+    return `<button type="button" class="swi${on?' on':''}" data-kxp="${k.n}" aria-pressed="${on}">${kPic(k.n)}<span class="swn"><b>${escH(k.name)}</b><small>No.${k.n} · ${k.a.map(t=>P[t][0]).join('')}</small><small>${escH([...ef.map(kEffLabel),kInTxt(k.n)].filter(Boolean).join(' · ')||'능력치 효과 없음')}</small></span>${on?`<em>${mk}</em>`:''}</button>${kxM==='fx'&&on&&kxNeed(k.n)?`<div class="kxin"><small>선천인자 선택 (필수)</small>${INNC[k.n].map(id=>`<span class="kxw"><button type="button" class="clear${KS.fxi[k.n]===id?' on':''}" data-kxi="${k.n}|${id}" aria-pressed="${KS.fxi[k.n]===id}">${escH(INNF[id][0])}</button><span class="kxtt" role="tooltip"><b>${escH(INNF[id][0])}</b>${escH(INNF[id][2])}</span></span>`).join('')}</div>`:''}`;}).join(''):'<p class="df0" style="padding:8px 4px">검색 결과가 없습니다.</p>';
+  $('kxt').textContent=kxM==='fx'?`탐색에서 고정할 키보 선택 (최대 3마리)${KS.fx.length?` · ${KS.fx.length}마리 고정`:''}`:`탐색에서 제외할 키보 선택${KS.ex.length?` · ${KS.ex.length}종 제외`:''}`;
+  $('kxot').textContent=kxM==='fx'?'고정한 키보만':'제외한 키보만';
 }
-function kxOpen(){$('kxq').value='';$('kxo').checked=false;kxRender();$('kxd').showModal();$('kxl').scrollTop=0;$('kxd').scrollTop=0;}
+let kxM='ex';
+function kxOpen(m){kxM=m==='fx'?'fx':'ex';$('kxq').value='';$('kxo').checked=false;kxRender();$('kxd').showModal();$('kxl').scrollTop=0;$('kxd').scrollTop=0;}
 $('kxq').addEventListener('input',kxRender);$('kxo').addEventListener('change',kxRender);
 $('kxd').addEventListener('click',e=>{
   if(e.target===$('kxd')||e.target.closest('[data-kxx]')){$('kxd').close();return;}
-  if(e.target.closest('[data-kxall]')){KS.ex=[];kSave();kxRender();return;}
+  if(e.target.closest('[data-kxall]')){if(kxM==='fx'){KS.fx=[];KS.fxi={};}else KS.ex=[];kSave();kxRender();return;}
+  const ib=e.target.closest('[data-kxi]');if(ib){const [n0,id0]=ib.dataset.kxi.split('|'),sc0=$('kxd').scrollTop,ls0=$('kxl').scrollTop;if(KS.fxi[n0]===id0)delete KS.fxi[n0];else KS.fxi[n0]=id0;kSave();kxRender();$('kxd').scrollTop=sc0;$('kxl').scrollTop=ls0;return;}
   const b=e.target.closest('[data-kxp]');if(!b)return;const n=b.dataset.kxp,sc=$('kxd').scrollTop,ls=$('kxl').scrollTop;
-  KS.ex=KS.ex.includes(n)?KS.ex.filter(x=>x!==n):[...KS.ex,n];kSave();kxRender();$('kxd').scrollTop=sc;$('kxl').scrollTop=ls;
+  if(kxM==='fx'){
+    if(KS.fx.includes(n))fxDrop(n);
+    else if(KS.fx.length>=3){toast('고정은 최대 3마리까지 할 수 있습니다');return;}
+    else if(KS.fx.some(x=>kLine(x)===kLine(n))){toast('같은 개체(진화 계열)의 키보는 함께 고정할 수 없습니다');return;}
+    else{KS.fx=[...KS.fx,n];KS.ex=KS.ex.filter(x=>x!==n);}
+  }else{
+    if(KS.ex.includes(n))KS.ex=KS.ex.filter(x=>x!==n);else{KS.ex=[...KS.ex,n];fxDrop(n);}
+  }
+  kSave();kxRender();$('kxd').scrollTop=sc;$('kxl').scrollTop=ls;
 });
 $('kxd').addEventListener('close',()=>{kRecRender();});
 // ---- 장비세팅 시뮬레이터에서 불러오기 ----
